@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - GameHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All CSS remains the same as in your original cart.html file */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--dark));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .search-cart {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-box {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px 15px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            width: 150px;
+        }
+
+        .search-box button {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .cart-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .page-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+        }
+
+        /* Cart Section */
+        .cart-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .cart-empty i {
+            font-size: 64px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .cart-empty h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .cart-empty p {
+            margin-bottom: 25px;
+            color: #777;
+        }
+
+        .cart-items {
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+            gap: 20px;
+        }
+
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .cart-item-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .remove-btn:hover {
+            text-decoration: underline;
+        }
+
+        .cart-summary {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .summary-label {
+            color: #777;
+        }
+
+        .summary-value {
+            font-weight: 500;
+        }
+
+        .summary-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--secondary);
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .checkout-btn:hover {
+            background: #c0392b;
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .continue-shopping:hover {
+            background: #1e2a36;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* User Information Form */
+        .user-info-form {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        /* Payment Gateway */
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            flex: 1;
+            min-width: 150px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .payment-method:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .payment-method.selected {
+            border-color: var(--secondary);
+            background-color: rgba(231, 76, 60, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.2);
+        }
+        
+        .payment-method i {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .payment-method.selected i {
+            color: var(--secondary);
+        }
+        
+        .payment-method .method-description {
+            font-size: 12px;
+            color: #777;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        .payment-method.selected .method-description {
+            display: block;
+        }
+        
+        /* Security Badge */
+        .payment-security {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            gap: 10px;
+        }
+        
+        .payment-security i {
+            color: var(--success);
+            font-size: 24px;
+        }
+
+        .payment-details {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .payment-details.active {
+            display: block;
+        }
+        
+        /* Improved Credit Card Form */
+        .credit-card-visual {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .credit-card {
+            width: 300px;
+            height: 180px;
+            background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-chip {
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(135deg, #ffcc33, #ffb347);
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .card-number {
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+        
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        
+        .card-holder {
+            text-transform: uppercase;
+        }
+        
+        /* Loading animation for payment processing */
+        .payment-processing {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .payment-processing .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(231, 76, 60, 0.2);
+            border-top: 5px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* COD specific styles */
+        .cod-info {
+            background: #e8f4f8;
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .cod-info ul {
+            margin: 10px 0 0 20px;
+        }
+
+        /* Recently Viewed Section */
+        .recently-viewed {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .product-features {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .product-features li {
+            margin-bottom: 5px;
+            list-style-type: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-features li:before {
+            content: '•';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .view-details {
+            background: var(--accent);
+            color: white;
+        }
+
+        .view-details:hover {
+            background: #2980b9;
+        }
+
+        .add-to-cart {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .add-to-cart:hover {
+            background: #c0392b;
+        }
+
+        /* View More Button */
+        .view-more-container {
+            text-align: center;
+            margin: 20px 0 40px;
+        }
+
+        .view-more-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .view-more-btn:hover {
+            background: #1e2a36;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .view-more-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Additional Products */
+        .additional-products {
+            display: none;
+        }
+
+        .additional-products.show {
+            display: grid;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Add to Cart Popup Notification */
+        .cart-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .cart-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .cart-notification i {
+            font-size: 24px;
+            color: var(--secondary);
+        }
+
+        .cart-notification-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-notification h4 {
+            margin-bottom: 5px;
+        }
+
+        .cart-notification-close {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* Product Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 40px auto;
+            border-radius: 10px;
+            max-width: 900px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .modal-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .modal-body {
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .modal-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .modal-price {
+            font-size: 28px;
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .specs-table th {
+            width: 40%;
+            color: var(--dark);
+        }
+
+        .modal-features {
+            margin-bottom: 20px;
+        }
+
+        .modal-features h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .modal-features ul {
+            padding-left: 20px;
+        }
+
+        .modal-features li {
+            margin-bottom: 8px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .download-info {
+            background: var(--success);
+            color: white;
+        }
+
+        .download-info:hover {
+            background: #219653;
+        }
+
+        /* Download Notification */
+        .download-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.4s ease;
+        }
+
+        .download-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cart-item-image {
+                width: 100%;
+                height: auto;
+                max-height: 200px;
+            }
+            
+            .cart-item-actions {
+                justify-content: center;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions .action-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+            
+            .credit-card {
+                width: 250px;
+                height: 150px;
+            }
+            
+            .card-number {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .cart-section {
+                padding: 15px;
+            }
+            
+            .product {
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            
+            .payment-method {
+                min-width: 100%;
+            }
+
+            .download-notification {
+                left: 20px;
+                right: 20px;
+                bottom: 70px;
+            }
+        }
+         @media (max-width: 704px) {
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .cart-section {
+                padding: 15px;
+            }
+            
+            .product {
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            
+            .payment-method {
+                min-width: 100%;
+            }
+
+            .download-notification {
+                left: 20px;
+                right: 20px;
+                bottom: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-gamepad fa-2x" style="color: #e74c3c;"></i>
+                <div class="logo-text">Game<span>Hub</span></div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Products</a></li>
+                    <li><a href="compair.html">Compare</a></li>
+                    <li><a href="contactus.html">Contact Us</a></li>
+                    <li><a href="aboutus.html">About</a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-cart">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <button class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-page">
+        <div class="container">
+            <h1 class="page-title">Your Shopping Cart</h1>
+            
+            <div class="cart-section">
+                <div id="cart-empty" class="cart-empty">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Looks like you haven't added anything to your cart yet.</p>
+                    <a href="index.html#products" class="continue-shopping">Continue Shopping</a>
+                </div>
+                
+                <div id="cart-full" style="display: none;">
+                    <div class="cart-items" id="cart-items-container">
+                        <!-- Cart items will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <h3 class="summary-title">Order Summary</h3>
+                        <div class="summary-row">
+                            <span class="summary-label">Subtotal</span>
+                            <span class="summary-value" id="cart-subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Shipping</span>
+                            <span class="summary-value" id="cart-shipping">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Tax</span>
+                            <span class="summary-value" id="cart-tax">$0.00</span>
+                        </div>
+                        <div id="cod-fee-row" class="summary-row" style="display: none;">
+                            <span class="summary-label">COD Fee</span>
+                            <span class="summary-value" id="cart-cod-fee">$5.00</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span class="summary-label">Total</span>
+                            <span class="summary-value" id="cart-total">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- User Information Form -->
+                    <div class="user-info-form">
+                        <h3 class="form-title">Customer Information</h3>
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="full-name">Full Name</label>
+                                    <input type="text" id="full-name" placeholder="John Doe" required>
+                                </div>
+                            </div>
+                            <!-- <div class="form-col">
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" placeholder="john.doe@example.com" required>
+                                </div>
+                            </div> -->
+                           
+<div class="form-col">
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" 
+               id="email" 
+               placeholder="john.doe@example.com" 
+               required@
+               title="Please enter a valid email address">
+    </div>
+</div>
+
+
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Shipping Address</label>
+                            <input type="text" id="address" placeholder="123 Main St, City, State, ZIP" required>
+                            <div class="form-col">
+
+                        </div>
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="city">City</label>
+                                    <input type="text" id="city" placeholder="New York" required>
+                                </div>
+                            </div>
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <label for="zip">ZIP Code</label>
+                                    <input type="text" id="zip" placeholder="10001" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-col">
+                                <div class="form-group">
+                                    <!-- <label for="phone">Phone Number</label> -->
+                                    <!-- <input type="tel" id="phone" placeholder="(123) 456-7890" required> -->
+                                     <!-- Phone Number Field -->
+ <div class="form-col">
+    <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" 
+               id="phone" 
+               placeholder="03XXXXXXXXX" 
+               required 
+               pattern="[0-9]{11}" 
+               maxlength="11"
+               title="Enter 11 digit phone number (e.g., 03XXXXXXXXX)">
+    </div>
+</div>
+
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enhanced Payment Gateway -->
+                    <div class="user-info-form">
+                        <h3 class="form-title">Payment Method</h3>
+                        <div class="payment-methods">
+                            <div class="payment-method" data-method="credit-card">
+                                <i class="fas fa-credit-card"></i>
+                                <p>Credit/Debit Card</p>
+                                <div class="method-description">
+                                    Pay securely with your credit or debit card
+                                </div>
+                            </div>
+                            <div class="payment-method" data-method="paypal">
+                                <i class="fab fa-paypal"></i>
+                                <p>PayPal</p>
+                                <div class="method-description">
+                                    Fast and secure payment with PayPal
+                                </div>
+                            </div>
+                            <div class="payment-method" data-method="apple-pay">
+                                <i class="fab fa-apple-pay"></i>
+                                <p>Apple Pay</p>
+                                <div class="method-description">
+                                    Pay with Apple Pay for quick checkout
+                                </div>
+                            </div>
+                            <div class="payment-method" data-method="cod">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <p>Cash on Delivery</p>
+                                <div class="method-description">
+                                    Pay when your order is delivered
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Credit Card Form -->
+                        <div class="payment-details" id="credit-card-details">
+                            <div class="credit-card-visual">
+                                <div class="credit-card">
+                                    <div class="card-chip"></div>
+                                    <div class="card-number" id="card-number-visual">**** **** **** ****</div>
+                                    <div class="card-details">
+                                        <div class="card-holder" id="card-name-visual">FULL NAME</div>
+                                        <div class="card-expiry" id="card-expiry-visual">MM/YY</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="card-number">Card Number</label>
+                                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="card-name">Name on Card</label>
+                                        <input type="text" id="card-name" placeholder="John Doe">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="expiry">Expiry Date</label>
+                                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                                    </div>
+                                </div>
+                                <div class="form-col">
+                                    <div class="form-group">
+                                        <label for="cvv">CVV</label>
+                                        <input type="password" id="cvv" placeholder="123" maxlength="4">
+                                        <i class="fas fa-question-circle" title="3 or 4-digit code on the back of your card" style="margin-left: 5px; color: #777; cursor: help;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- PayPal Form (simplified) -->
+                        <div class="payment-details" id="paypal-details">
+                            <p style="text-align: center; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+                                <i class="fab fa-paypal" style="font-size: 48px; color: #003087; margin-bottom: 15px;"></i><br>
+                                You will be redirected to PayPal to complete your payment securely.
+                            </p>
+                        </div>
+                        
+                        <!-- Apple Pay Form (simplified) -->
+                        <div class="payment-details" id="apple-pay-details">
+                            <p style="text-align: center; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+                                <i class="fab fa-apple" style="font-size: 48px; margin-bottom: 15px;"></i><br>
+                                Click the button below to pay with Apple Pay.
+                            </p>
+                            <button style="background: black; color: white; width: 100%; padding: 15px; border: none; border-radius: 5px; margin-top: 15px; cursor: pointer;">
+                                <i class="fab fa-apple-pay"></i> Pay with Apple Pay
+                            </button>
+                        </div>
+                        
+                        <!-- COD Information -->
+                        <div class="payment-details" id="cod-details">
+                            <div style="text-align: center; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+                                <i class="fas fa-money-bill-wave" style="font-size: 48px; color: #27ae60; margin-bottom: 15px;"></i>
+                                <h3>Cash on Delivery</h3>
+                                <p>Pay with cash when your order is delivered.</p>
+                                
+                                <div class="cod-info">
+                                    <h4>How COD works:</h4>
+                                    <ul>
+                                        <li>Place your order without payment</li>
+                                        <li>We'll deliver your products to your address</li>
+                                        <li>Pay the delivery agent in cash upon receipt</li>
+                                        <li>Additional $5 COD fee applies</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Security -->
+                        <div class="payment-security">
+                            <i class="fas fa-lock"></i>
+                            <span>Your payment information is secure and encrypted</span>
+                        </div>
+                        
+                        <!-- Payment Processing -->
+                        <div class="payment-processing" id="payment-processing">
+                            <div class="spinner"></div>
+                            <h3>Processing Your Payment</h3>
+                            <p>Please wait while we process your order. Do not refresh the page.</p>
+                        </div>
+                    </div>
+                    
+                    <button class="checkout-btn" id="place-order-btn">Place Order</button>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="index.html#products" class="continue-shopping">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recently Viewed Section -->
+            <div class="recently-viewed">
+                <h2 class="section-title">You Might Also Like</h2>
+                <div class="products">
+                    <!-- Product 10 - God of War Ragnarok -->
+                    <div class="product" data-id="10">
+                        <img src="https://image.api.playstation.com/vulcan/ap/rnd/202207/1210/4xJ8XB3bi888QTLZYdl7Oi0s.png" alt="God of War Ragnarok" class="product-img">
+                        <div class="product-content">
+                            <h3 class="product-title">God of War Ragnarok</h3>
+                            <p class="product-price">$69.99</p>
+                            <ul class="product-features">
+                                <li>PS5 Exclusive</li>
+                                <li>Epic Norse mythology adventure</li>
+                                <li>Stunning graphics</li>
+                            </ul>
+                            <div class="product-actions">
+                                <button class="action-btn view-details">View Details</button>
+                                <button class="action-btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 11 - Forza Horizon 5 -->
+                    <div class="product" data-id="11">
+                        <img src="https://assets.xboxservices.com/assets/ee/3e/ee3e94b6-b1d3-4f49-a6fa-e91c8e3cf69a.jpg?n=681554_Sneaky-Slider-1084_1920x777_01.jpg" alt="Forza Horizon 5" class="product-img">
+                        <div class="product-content">
+                            <h3 class="product-title">Forza Horizon 5</h3>
+                            <p class="product-price">$59.99</p>
+                            <ul class="product-features">
+                                <li>Xbox Exclusive</li>
+                                <li>Open world racing in Mexico</li>
+                                <li>500+ cars</li>
+                            </ul>
+                            <div class="product-actions">
+                                <button class="action-btn view-details">View Details</button>
+                                <button class="action-btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 12 - Mario Kart 8 Deluxe -->
+                    <div class="product" data-id="12">
+                        <img src="https://gamestop.com.pk/cdn/shop/products/1-32_6a81467d-c91b-453e-bb3c-deeca2179b8f.jpg?v=1707351347&width=416" alt="Mario Kart 8 Deluxe" class="product-img">
+                        <div class="product-content">
+                            <h3 class="product-title">Mario Kart 8 Deluxe</h3>
+                            <p class="product-price">$59.99</p>
+                            <ul class="product-features">
+                                <li>Nintendo Switch Exclusive</li>
+                                <li>48 tracks, 42 characters</li>
+                                <li>Local and online multiplayer</li>
+                            </ul>
+                            <div class="product-actions">
+                                <button class="action-btn view-details">View Details</button>
+                                <button class="action-btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Products (Hidden Initially) -->
+                <div class="additional-products" id="additional-products">
+                    <!-- Product 13 - Cyberpunk 2077 -->
+                    <div class="product" data-id="13">
+                        <img src="https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/1000002644.jpg" alt="Cyberpunk 2077" class="product-img">
+                        <div class="product-content">
+                            <h3 class="product-title">Cyberpunk 2077</h3>
+                            <p class="product-price">$49.99</p>
+                            <ul class="product-features">
+                                <li>Open-world RPG</li>
+                                <li>Futuristic Night City</li>
+                                <li>Deep character customization</li>
+                            </ul>
+                            <div class="product-actions">
+                                <button class="action-btn view-details">View Details</button>
+                                <button class="action-btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 14 - Logitech G923 Racing Wheel -->
+                    <div class="product" data-id="14">
+                        <img src="https://image.coolblue.nl/max/700xauto/products/2025804" alt="Logitech G923 Racing Wheel" class="product-img">
+                        <div class="product-content">
+                            <h3 class="product-title">Logitech G923 Racing Wheel</h3>
+                            <p class="product-price">$349.99</p>
+                            <ul class="product-features">
+                                <li>TRUEFORCE feedback technology</li>
+                                <li>Premium leather wheel</li>
+                                <li>Responsive pedal unit</li>
+                            </ul>
+                            <div class="product-actions">
+                                <button class="action-btn view-details">View Details</button>
+                                <button class="action-btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 15 - Xbox Wireless Headset -->
+                    <div class="product" data-id="15">
+                        <img src="https://playnationgames.pk/cdn/shop/files/51b-6Ru4sdL._SX522_1080x.jpg?v=1734014206" alt="Xbox Wireless Headset" class="product-img">
+                        <div class="product-content">
+                            <h3 class="product-title">Xbox Wireless Headset</h3>
+                            <p class="product-price">$99.99</p>
+                            <ul class="product-features">
+                                <li>Designed for Xbox Series X|S</li>
+                                <li>Wireless connectivity</li>
+                                <li>15-hour battery life</li>
+                            </ul>
+                            <div class="product-actions">
+                                <button class="action-btn view-details">View Details</button>
+                                <button class="action-btn add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- View More Button -->
+                <div class="view-more-container">
+                    <button class="view-more-btn" id="view-more-btn">
+                        <i class="fas fa-chevron-down"></i> View More Products
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Phone Number Field
+<div class="form-col">
+    <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" 
+               id="phone" 
+               placeholder="03XXXXXXXXX" 
+               required 
+               pattern="[0-9]{11}" 
+               maxlength="11"
+               title="Enter 11 digit phone number (e.g., 03XXXXXXXXX)">
+    </div>
+</div>
+
+ Email Address Field -->
+ <!-- <div class="form-col">
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" 
+                id="email" 
+               placeholder="john.doe@example.com" 
+               required
+               title="Please enter a valid email address">
+    </div>
+</div> -->
+
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalProductTitle">Product Title</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalProductImage" src="" alt="Product Image">
+                </div>
+                <div class="modal-details">
+                    <p class="modal-price" id="modalProductPrice">$0.00</p>
+                    <p class="modal-description" id="modalProductDescription">
+                        Product description will appear here.
+                    </p>
+                    
+                    <h3>Specifications</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <th>Brand</th>
+                            <td id="modalProductBrand">-</td>
+                        </tr>
+                        <tr>
+                            <th>Category</th>
+                            <td id="modalProductCategory">-</td>
+                        </tr>
+                        <tr>
+                            <th>Release Date</th>
+                            <td id="modalProductRelease">-</td>
+                        </tr>
+                        <tr>
+                            <th>Storage</th>
+                            <td id="modalProductStorage">-</td>
+                        </tr>
+                        <tr>
+                            <th>Graphics</th>
+                            <td id="modalProductGraphics">-</td>
+                        </tr>
+                        <tr>
+                            <th>FPS</th>
+                            <td id="modalProductFPS">-</td>
+                        </tr>
+                        <tr>
+                            <th>Connectivity</th>
+                            <td id="modalProductConnectivity">-</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="modal-features">
+                        <h4>Key Features</h4>
+                        <ul id="modalProductFeatures">
+                            <!-- Features will be populated by JavaScript -->
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="action-btn add-to-cart" id="modalAddToCart">Add to Cart</button>
+                        <button class="action-btn view-details" style="background: var(--primary);" id="modalCompare">Compare</button>
+                        <button class="action-btn download-info" id="modalDownload">
+                            <i class="fas fa-download"></i> Download Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to Cart Notification -->
+    <div class="cart-notification" id="cartNotification">
+        <i class="fas fa-check-circle"></i>
+        <div class="cart-notification-content">
+            <h4>Added to Cart!</h4>
+            <p id="notificationMessage">Product has been added to your cart.</p>
+        </div>
+        <button class="cart-notification-close" id="closeNotification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Download Notification -->
+    <div class="download-notification" id="downloadNotification">
+        <i class="fas fa-check-circle"></i>
+        <div class="cart-notification-content">
+            <h4>Download Complete!</h4>
+            <p id="downloadMessage">Product information has been downloaded.</p>
+        </div>
+        <button class="cart-notification-close" id="closeDownloadNotification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Order Success Notification -->
+    <div class="cart-notification" id="orderNotification" style="background: var(--success);">
+        <i class="fas fa-check-circle"></i>
+        <div class="cart-notification-content">
+            <h4>Order Placed Successfully!</h4>
+            <p id="orderMessage">Your order has been placed successfully.</p>
+        </div>
+        <button class="cart-notification-close" id="closeOrderNotification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GameHub</h3>
+                    <p>Your ultimate destination for gaming consoles and video games. We offer the latest products from top brands with expert support.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/YourPageName" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/YourUsername" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/YourUsername" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@YourChannelName" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@YourUsername" target="_blank">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="compair.html">Compare</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="refund.html">Refund Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Store Information</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Gaming Street, Tech City, TC 12345</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@gamehub.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 GameHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product details data - Updated with all 20 products from index.html
+        const productDetails = {
+            1: {
+                title: "PlayStation 5 Console",
+                price: "$499.99",
+                image: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1352&q=80",
+                description: "Experience lightning-fast loading with an ultra-high speed SSD, deeper immersion with support for haptic feedback, adaptive triggers and 3D Audio, and an all-new generation of incredible PlayStation games.",
+                brand: "Sony PlayStation",
+                category: "Gaming Console",
+                release: "November 12, 2020",
+                storage: "825GB SSD",
+                graphics: "AMD Radeon RDNA 2, 10.3 TFLOPS",
+                fps: "Up to 120fps at 4K",
+                connectivity: "Wi-Fi 6, Bluetooth 5.1, USB Type-C, HDMI 2.1",
+                features: [
+                    "Ultra-high speed SSD",
+                    "Integrated I/O",
+                    "Ray tracing",
+                    "4K/120fps support",
+                    "Haptic feedback",
+                    "Adaptive triggers",
+                    "3D Audio support"
+                ]
+            },
+            2: {
+                title: "Xbox Series X",
+                price: "$499.99",
+                image: "https://assets.xboxservices.com/assets/04/72/04727f03-635d-46ca-ae42-4c184c3dd40b.jpg?n=358800_Page-Hero-1084_1920x777.jpg",
+                description: "Xbox Series X is the fastest, most powerful Xbox ever. Explore rich new worlds with 12 teraflops of raw graphic processing power, directX ray tracing, a custom SSD, and 4K gaming.",
+                brand: "Microsoft Xbox",
+                category: "Gaming Console",
+                release: "November 10, 2020",
+                storage: "1TB Custom NVME SSD",
+                graphics: "AMD RDNA 2, 12 TFLOPS",
+                fps: "Up to 120fps at 4K",
+                connectivity: "Wi-Fi 5, Bluetooth 5.0, USB 3.2, HDMI 2.1",
+                features: [
+                    "12 Teraflops Processing Power",
+                    "1TB Custom SSD",
+                    "4K Gaming at 60fps",
+                    "Backward Compatibility",
+                    "Quick Resume feature",
+                    "DirectX Raytracing",
+                    "Smart Delivery"
+                ]
+            },
+            3: {
+                title: "Nintendo Switch OLED",
+                price: "$349.99",
+                image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1355&q=80",
+                description: "The new system features a vibrant 7-inch OLED screen, a wide adjustable stand, a dock with a wired LAN port, 64 GB of internal storage, and enhanced audio.",
+                brand: "Nintendo",
+                category: "Hybrid Gaming Console",
+                release: "October 8, 2021",
+                storage: "64GB Internal",
+                graphics: "NVIDIA Custom Tegra processor",
+                fps: "Up to 60fps at 1080p (docked)",
+                connectivity: "Wi-Fi, Bluetooth 4.1, USB Type-C, HDMI",
+                features: [
+                    "7-inch OLED screen",
+                    "64 GB internal storage",
+                    "Enhanced audio",
+                    "Wired LAN port",
+                    "Wide adjustable stand",
+                    "Handheld, tabletop, or TV mode",
+                    "Local and online multiplayer"
+                ]
+            },
+            4: {
+                title: "Spider-Man: Miles Morales",
+                price: "$69.99",
+                image: "https://i.ytimg.com/vi_webp/JsNgEBb4ZD0/maxresdefault.webp",
+                description: "Experience the rise of Miles Morales as the new hero masters incredible, explosive new powers to become his own Spider-Man.",
+                brand: "Sony PlayStation",
+                category: "Action-Adventure Game",
+                release: "November 12, 2020",
+                storage: "50GB required",
+                graphics: "4K HDR at 60fps (Performance RT mode)",
+                fps: "Up to 60fps",
+                connectivity: "Online multiplayer not required",
+                features: [
+                    "PS5 Exclusive",
+                    "Expanded Marvel's Spider-Man universe",
+                    "Stunning visuals",
+                    "Expanded gameplay",
+                    "Ray-traced reflections",
+                    "Haptic feedback support",
+                    "3D Audio"
+                ]
+            },
+            5: {
+                title: "Halo Infinite",
+                price: "$59.99",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0krnHsncT4smOjDx7Gp0gsmcy5pq_UIfh-w&s",
+                description: "The Master Chief returns in Halo Infinite - the next chapter of the legendary franchise with an expansive open-world experience.",
+                brand: "Microsoft Xbox",
+                category: "First-Person Shooter",
+                release: "December 8, 2021",
+                storage: "50GB required",
+                graphics: "4K at 60fps on Xbox Series X",
+                fps: "Up to 120fps in multiplayer",
+                connectivity: "Online multiplayer, cross-platform play",
+                features: [
+                    "Xbox Exclusive",
+                    "Master Chief's next adventure",
+                    "Multiplayer mode",
+                    "Open world gameplay",
+                    "New equipment abilities",
+                    "Cross-platform play",
+                    "Free-to-play multiplayer"
+                ]
+            },
+            6: {
+                title: "Zelda: Tears of the Kingdom",
+                price: "$59.99",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7KkOjnG6Z34ZXrGL1Eaodf8qWXCLJu-iNKQ&s",
+                description: "The sequel to the Legend of Zelda: Breath of the Wild. Journey through the land and skies of Hyrule to discover what caused the kingdom to decay.",
+                brand: "Nintendo",
+                category: "Action-Adventure Game",
+                release: "May 12, 2023",
+                storage: "18.2GB required",
+                graphics: "1080p docked / 720p handheld",
+                fps: "30fps",
+                connectivity: "Single player experience",
+                features: [
+                    "Nintendo Switch Exclusive",
+                    "Sequel to Breath of the Wild",
+                    "Expanded open world",
+                    "New abilities and puzzles",
+                    "Sky islands to explore",
+                    "Updated physics system",
+                    "Deeper story"
+                ]
+            },
+            7: {
+                title: "Alienware Gaming PC",
+                price: "$1499.99",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhsfs_rtyZdR0oXpkpDcJni6dyuqdBy6DEJA&s",
+                description: "A high-performance gaming PC designed for serious gamers. Equipped with the latest components to handle the most demanding games at maximum settings.",
+                brand: "Dell Alienware",
+                category: "Gaming Desktop",
+                release: "Current Model",
+                storage: "2TB SSD + 1TB HDD",
+                graphics: "NVIDIA RTX 4080 16GB",
+                fps: "Up to 240fps at 1440p",
+                connectivity: "Wi-Fi 6E, Bluetooth 5.2, multiple USB ports, Ethernet",
+                features: [
+                    "Intel i9 Processor",
+                    "NVIDIA RTX 4080",
+                    "32GB DDR5 RAM",
+                    "2TB SSD Storage",
+                    "Liquid cooling",
+                    "AlienFX lighting",
+                    "VR ready"
+                ]
+            },
+            8: {
+                title: "Mechanical Gaming Keyboard",
+                price: "$129.99",
+                image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1350&q=80",
+                description: "A premium mechanical keyboard designed for gamers with responsive switches, customizable RGB lighting, and programmable macros.",
+                brand: "PC Gaming Accessories",
+                category: "Gaming Peripheral",
+                release: "Current Model",
+                storage: "N/A",
+                graphics: "N/A",
+                fps: "N/A",
+                connectivity: "USB wired, detachable cable",
+                features: [
+                    "RGB Backlighting",
+                    "Cherry MX Switches",
+                    "Anti-ghosting",
+                    "Programmable Macros",
+                    "N-key rollover",
+                    "Aluminum frame",
+                    "Detachable wrist rest"
+                ]
+            },
+            9: {
+                title: "Gaming Laptop",
+                price: "$1299.99",
+                image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1350&q=80",
+                description: "A high-performance gaming laptop with powerful graphics and fast refresh rate display for immersive gaming experiences.",
+                brand: "PC Gaming",
+                category: "Gaming Laptop",
+                release: "Current Model",
+                storage: "1TB SSD",
+                graphics: "NVIDIA RTX 4060 8GB",
+                fps: "Up to 144fps",
+                connectivity: "Wi-Fi 6, Bluetooth 5.1, USB-C, HDMI 2.1",
+                features: [
+                    "15.6-inch 144Hz Display",
+                    "Intel i7 Processor",
+                    "16GB DDR5 RAM",
+                    "RGB Backlit Keyboard",
+                    "Advanced cooling system",
+                    "Thin and lightweight design",
+                    "Long battery life"
+                ]
+            },
+            10: {
+                title: "God of War Ragnarok",
+                price: "$69.99",
+                image: "https://image.api.playstation.com/vulcan/ap/rnd/202207/1210/4xJ8XB3bi888QTLZYdl7Oi0s.png",
+                description: "Join Kratos and Atreus on a mythic journey for answers before Ragnarok arrives. Together, father and son must put everything on the line as they journey to each of the Nine Realms.",
+                brand: "Sony PlayStation",
+                category: "Action-Adventure Game",
+                release: "November 9, 2022",
+                storage: "106GB required",
+                graphics: "4K at 60fps (Performance Mode)",
+                fps: "Up to 60fps",
+                connectivity: "Single player experience",
+                features: [
+                    "PS5 Exclusive",
+                    "Epic Norse mythology adventure",
+                    "Stunning graphics",
+                    "Expanded combat system",
+                    "New weapons and abilities",
+                    "Larger world to explore",
+                    "Emotional storytelling"
+                ]
+            },
+            11: {
+                title: "Forza Horizon 5",
+                price: "$59.99",
+                image: "https://assets.xboxservices.com/assets/ee/3e/ee3e94b6-b1d3-4f49-a6fa-e91c8e3cf69a.jpg?n=681554_Sneaky-Slider-1084_1920x777_01.jpg",
+                description: "Your Ultimate Horizon Adventure awaits! Explore the vibrant and ever-evolving open world landscapes of Mexico with limitless, fun driving action in hundreds of the world's greatest cars.",
+                brand: "Microsoft Xbox",
+                category: "Racing Game",
+                release: "November 9, 2021",
+                storage: "103GB required",
+                graphics: "4K at 30fps (Quality Mode) on Xbox Series X",
+                fps: "Up to 60fps in Performance Mode",
+                connectivity: "Online multiplayer, cross-platform play",
+                features: [
+                    "Xbox Exclusive",
+                    "Open world racing in Mexico",
+                    "500+ cars",
+                    "4K/60fps on Series X",
+                    "Dynamic seasons",
+                    "Customization options",
+                    "Cross-platform play"
+                ]
+            },
+            12: {
+                title: "Mario Kart 8 Deluxe",
+                price: "$59.99",
+                image: "https://gamestop.com.pk/cdn/shop/products/1-32_6a81467d-c91b-453e-bb3c-deeca2179b8f.jpg?v=1707351347&width=416",
+                description: "Hit the road with the definitive version of Mario Kart 8 and play anytime, anywhere! Race your friends or battle them in a revised battle mode on new and returning battle courses.",
+                brand: "Nintendo",
+                category: "Racing Game",
+                release: "April 28, 2017",
+                storage: "6.8GB required",
+                graphics: "1080p docked / 720p handheld",
+                fps: "60fps",
+                connectivity: "Local and online multiplayer (up to 12 players)",
+                features: [
+                    "Nintendo Switch Exclusive",
+                    "48 tracks, 42 characters",
+                    "Local and online multiplayer",
+                    "Battle mode included",
+                    "All DLC content included",
+                    "Smart Steering assist",
+                    "Portable multiplayer racing"
+                ]
+            },
+            13: {
+                title: "Cyberpunk 2077",
+                price: "$49.99",
+                image: "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/1000002644.jpg",
+                description: "Cyberpunk 2077 is an open-world, action-adventure RPG set in the megalopolis of Night City, where you play as a cyberpunk mercenary wrapped up in a do-or-die fight for survival.",
+                brand: "CD Projekt Red",
+                category: "Action RPG",
+                release: "December 10, 2020",
+                storage: "70GB required",
+                graphics: "Ray Tracing Overdrive Mode with DLSS 3",
+                fps: "Up to 120fps with DLSS 3",
+                connectivity: "Single player experience",
+                features: [
+                    "Open-world RPG",
+                    "Futuristic Night City",
+                    "Deep character customization",
+                    "Ray tracing support",
+                    "Multiple endings",
+                    "Weapon and cyberware customization",
+                    "Expansive story with choices"
+                ]
+            },
+            14: {
+                title: "Logitech G923 Racing Wheel",
+                price: "$349.99",
+                image: "https://image.coolblue.nl/max/700xauto/products/2025804",
+                description: "The Logitech G923 Racing Wheel brings true force feedback to your racing games with its advanced TRUEFORCE technology, delivering high-definition force feedback for an immersive racing experience.",
+                brand: "Logitech",
+                category: "Racing Wheel",
+                release: "August 2020",
+                storage: "N/A",
+                graphics: "N/A",
+                fps: "N/A",
+                connectivity: "USB connection, compatible with Xbox and PC",
+                features: [
+                    "TRUEFORCE high-definition force feedback",
+                    "Premium leather wheel with stainless steel paddles",
+                    "Dual clutch launch control system",
+                    "Programmable buttons for custom controls",
+                    "Responsive pedal unit with progressive brake spring",
+                    "Compatible with Xbox Series X/S, Xbox One, and PC",
+                    "Works with popular racing games"
+                ]
+            },
+            15: {
+                title: "Xbox Wireless Headset",
+                price: "$99.99",
+                image: "https://playnationgames.pk/cdn/shop/files/51b-6Ru4sdL._SX522_1080x.jpg?v=1734014206",
+                description: "The Xbox Wireless Headset delivers high-quality audio and chat with seamless wireless connectivity to Xbox Series X|S and Xbox One consoles, plus support for spatial sound technologies.",
+                brand: "Microsoft Xbox",
+                category: "Gaming Headset",
+                release: "March 2021",
+                storage: "N/A",
+                graphics: "N/A",
+                fps: "N/A",
+                connectivity: "Wireless via Xbox Wireless, Bluetooth, 3.5mm jack",
+                features: [
+                    "Designed for Xbox Series X|S and Xbox One",
+                    "Wireless connectivity via Xbox Wireless",
+                    "Auto-mute and voice isolation",
+                    "Spatial sound support including Windows Sonic",
+                    "Dual beamforming microphones",
+                    "15-hour battery life",
+                    "On-ear dials for volume and chat mix"
+                ]
+            },
+            16: {
+                title: "Logitech G29 Racing Wheel",
+                price: "$299.99",
+                image: "https://easetec.com.pk/wp-content/uploads/2022/12/WhatsApp-Image-2022-12-27-at-12.06.39-PM-300x225.jpeg",
+                description: "The Logitech G29 Driving Force racing wheel brings realistic racing to PlayStation consoles with its dual-motor force feedback, hand-stitched leather wheel, and responsive pedals.",
+                brand: "Logitech",
+                category: "Racing Wheel",
+                release: "July 2015",
+                storage: "N/A",
+                graphics: "N/A",
+                fps: "N/A",
+                connectivity: "USB connection, compatible with PS5, PS4, and PC",
+                features: [
+                    "Dual-motor force feedback for realistic steering",
+                    "Hand-stitched leather wheel for comfort and control",
+                    "Stainless steel paddle shifters and pedals",
+                    "Responsive pedal unit with nonlinear brake pedal",
+                    "Compatible with PS5, PS4, and PC",
+                    "Programmable buttons for custom controls",
+                    "Solid steel ball bearings in the wheel shaft"
+                ]
+            },
+            17: {
+                title: "Thrustmaster T300 RS GT",
+                price: "$399.99",
+                image: "https://support.thrustmaster.com/wp-content/uploads/T300RS_GTEdition-1024x526.jpg",
+                description: "The Thrustmaster T300 RS GT is a high-end force feedback racing wheel with a brushless motor that delivers smooth, strong, and silent force feedback for the most realistic racing experience.",
+                brand: "Thrustmaster",
+                category: "Racing Wheel",
+                release: "September 2014",
+                storage: "N/A",
+                graphics: "N/A",
+                fps: "N/A",
+                connectivity: "USB connection, compatible with PC and PlayStation",
+                features: [
+                    "Brushless servo motor with 1080° rotation",
+                    "Force Feedback with 3.3 Nm torque (peak 4.2 Nm)",
+                    "GT-style pedal set with conical brake mod",
+                    "Quick release system for easy wheel changes",
+                    "Compatible with PC, PS5, and PS4",
+                    "Durable construction with cooling system",
+                    "Responsive and precise force feedback"
+                ]
+            },
+            18: {
+                title: "Pulse Explore Wireless Earbuds",
+                price: "$199.99",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScePVObIkKoTdajL4xgTudiDzPcYkxeGfatQ&s",
+                description: "The Pulse Explore wireless earbuds deliver premium audio with planar magnetic drivers and AI-enhanced noise rejection for crystal clear communication, designed specifically for PS5 and other devices.",
+                brand: "Sony PlayStation",
+                category: "Wireless Earbuds",
+                release: "November 2023",
+                storage: "N/A",
+                graphics: "N/A",
+                fps: "N/A",
+                connectivity: "Wireless via PlayStation Link, Bluetooth",
+                features: [
+                    "Planar magnetic drivers for high-quality sound",
+                    "AI-enhanced noise rejection for clear communication",
+                    "Dual connectivity with PlayStation Link and Bluetooth",
+                    "Low latency connection for PS5 and PC",
+                    "Charging case with additional battery life",
+                    "Designed specifically for PlayStation 5",
+                    "Sleek, compact design with multiple ear tip sizes"
+                ]
+            },
+            19: {
+                title: "Logitech G Pro X Headset",
+                price: "$129.99",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNk3g8sudz2OWZtbs1fbGM7ZVO7CdfDY_Qrg&s",
+                description: "The Logitech G Pro X Gaming Headset is built for professional gamers with premium drivers, Blue VO!CE microphone technology, and DTS Headphone:X 2.0 surround sound for precise positional audio.",
+                brand: "Logitech",
+                category: "Gaming Headset",
+                release: "June 2019",
+                storage: "N/A",
+                graphics: "N/A",
+                fps: "N/A",
+                connectivity: "USB and 3.5mm connections, compatible with PC and consoles",
+                features: [
+                    "Pro-G 50mm drivers for clear, precise sound",
+                    "Blue VO!CE microphone technology for studio-quality voice",
+                    "DTS Headphone:X 2.0 surround sound",
+                    "Durable aluminum and steel construction",
+                    "Comfortable memory foam earpads",
+                    "Compatible with PC, PlayStation, Xbox, and Switch",
+                    "Detachable noise-canceling microphone"
+                ]
+            },
+            20: {
+                title: "Nintendo Switch Gaming Headset",
+                price: "$59.99",
+                image: "https://images.mobilefun.co.uk/graphics/productgalleries/84767/k.jpg",
+                description: "The Nintendo Switch Gaming Headset is specifically designed for Nintendo Switch consoles, providing comfortable audio for gaming sessions with clear microphone communication for online play.",
+                brand: "Nintendo",
+                category: "Gaming Headset",
+                release: "March 2017",
+                storage: "N/A",
+                graphics: "N/A",
+                fps: "N/A",
+                connectivity: "3.5mm wired connection, compatible with Switch, mobile devices",
+                features: [
+                    "Designed specifically for Nintendo Switch",
+                    "Comfortable over-ear design with adjustable headband",
+                    "Noise-canceling microphone for clear chat",
+                    "Inline volume and mute controls",
+                    "Compatible with Switch docked and handheld modes",
+                    "Works with mobile devices for gaming on the go",
+                    "Lightweight and portable design"
+                ]
+            }
+        };
+
+        // Cart functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const cartEmpty = document.getElementById('cart-empty');
+            const cartFull = document.getElementById('cart-full');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            const cartShipping = document.getElementById('cart-shipping');
+            const cartTax = document.getElementById('cart-tax');
+            const cartTotal = document.getElementById('cart-total');
+            const cartCount = document.querySelector('.cart-count');
+            const cartNotification = document.getElementById('cartNotification');
+            const orderNotification = document.getElementById('orderNotification');
+            const downloadNotification = document.getElementById('downloadNotification');
+            const notificationMessage = document.getElementById('notificationMessage');
+            const downloadMessage = document.getElementById('downloadMessage');
+            const closeNotification = document.getElementById('closeNotification');
+            const closeDownloadNotification = document.getElementById('closeDownloadNotification');
+            const closeOrderNotification = document.getElementById('closeOrderNotification');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const placeOrderBtn = document.getElementById('place-order-btn');
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const viewDetailsButtons = document.querySelectorAll('.view-details');
+            const modal = document.getElementById('productModal');
+            const closeModal = document.querySelector('.close-modal');
+            const modalAddToCart = document.getElementById('modalAddToCart');
+            const modalDownload = document.getElementById('modalDownload');
+            const codFeeRow = document.getElementById('cod-fee-row');
+            const viewMoreBtn = document.getElementById('view-more-btn');
+            const additionalProducts = document.getElementById('additional-products');
+            
+            let cartItems = [];
+            let selectedPaymentMethod = '';
+            let currentProductId = null;
+            const COD_FEE = 5.00;
+            
+            // Load cart from localStorage if available
+            if (localStorage.getItem('cartItems')) {
+                cartItems = JSON.parse(localStorage.getItem('cartItems'));
+                updateCartDisplay();
+            }
+            
+            // Update cart display
+            function updateCartDisplay() {
+                // Update cart count in header
+                const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = totalItems;
+                
+                // Check if cart is empty
+                if (cartItems.length === 0) {
+                    cartEmpty.style.display = 'block';
+                    cartFull.style.display = 'none';
+                    return;
+                }
+                
+                cartEmpty.style.display = 'none';
+                cartFull.style.display = 'block';
+                
+                // Clear cart items container
+                cartItemsContainer.innerHTML = '';
+                
+                // Add each cart item
+                let subtotal = 0;
+                
+                cartItems.forEach(item => {
+                    const product = productDetails[item.id];
+                    if (!product) return;
+                    
+                    const price = parseFloat(product.price.replace('$', ''));
+                    const itemTotal = price * item.quantity;
+                    subtotal += itemTotal;
+                    
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.className = 'cart-item';
+                    cartItemElement.innerHTML = `
+                        <img src="${product.image}" alt="${product.title}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <h3 class="cart-item-title">${product.title}</h3>
+                            <p class="cart-item-price">${product.price}</p>
+                            <div class="cart-item-actions">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn decrease-btn" data-id="${item.id}">-</button>
+                                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-id="${item.id}">
+                                    <button class="quantity-btn increase-btn" data-id="${item.id}">+</button>
+                                </div>
+                                <button class="remove-btn" data-id="${item.id}">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    cartItemsContainer.appendChild(cartItemElement);
+                });
+                
+                // Calculate totals
+                const shipping = subtotal > 0 ? 9.99 : 0;
+                const tax = subtotal * 0.08; // 8% tax
+                
+                // Check if COD is selected and add fee
+                let codFee = 0;
+                if (selectedPaymentMethod === 'cod') {
+                    codFee = COD_FEE;
+                    codFeeRow.style.display = 'flex';
+                } else {
+                    codFeeRow.style.display = 'none';
+                }
+                
+                const total = subtotal + shipping + tax + codFee;
+                
+                // Update totals display
+                cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+                cartShipping.textContent = `$${shipping.toFixed(2)}`;
+                cartTax.textContent = `$${tax.toFixed(2)}`;
+                document.getElementById('cart-cod-fee').textContent = `$${codFee.toFixed(2)}`;
+                cartTotal.textContent = `$${total.toFixed(2)}`;
+                
+                // Add event listeners to quantity buttons
+                document.querySelectorAll('.decrease-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        updateQuantity(id, -1);
+                    });
+                });
+                
+                document.querySelectorAll('.increase-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        updateQuantity(id, 1);
+                    });
+                });
+                
+                document.querySelectorAll('.quantity-input').forEach(input => {
+                    input.addEventListener('change', function() {
+                        const id = this.getAttribute('data-id');
+                        const newQuantity = parseInt(this.value);
+                        if (newQuantity > 0) {
+                            setQuantity(id, newQuantity);
+                        }
+                    });
+                });
+                
+                document.querySelectorAll('.remove-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.getAttribute('data-id');
+                        removeFromCart(id);
+                    });
+                });
+            }
+            
+            // Update item quantity
+            function updateQuantity(id, change) {
+                const index = cartItems.findIndex(item => item.id === id);
+                if (index !== -1) {
+                    cartItems[index].quantity += change;
+                    
+                    if (cartItems[index].quantity < 1) {
+                        cartItems.splice(index, 1);
+                    }
+                    
+                    saveCart();
+                    updateCartDisplay();
+                }
+            }
+            
+            // Set item quantity
+            function setQuantity(id, quantity) {
+                const index = cartItems.findIndex(item => item.id === id);
+                if (index !== -1) {
+                    cartItems[index].quantity = quantity;
+                    saveCart();
+                    updateCartDisplay();
+                }
+            }
+            
+            // Remove item from cart
+            function removeFromCart(id) {
+                const index = cartItems.findIndex(item => item.id === id);
+                if (index !== -1) {
+                    cartItems.splice(index, 1);
+                    saveCart();
+                    updateCartDisplay();
+                }
+            }
+            
+            // Save cart to localStorage
+            function saveCart() {
+                localStorage.setItem('cartItems', JSON.stringify(cartItems));
+            }
+            
+            // Add to cart button event
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productElement = this.closest('.product');
+                    const productId = productElement.getAttribute('data-id');
+                    addToCart(productId);
+                });
+            });
+            
+            // Add to cart function
+            function addToCart(productId) {
+                const product = productDetails[productId];
+                if (!product) return;
+                
+                // Check if product is already in cart
+                const existingItem = cartItems.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cartItems.push({
+                        id: productId,
+                        quantity: 1
+                    });
+                }
+                
+                // Save to localStorage
+                saveCart();
+                
+                // Update cart display
+                updateCartDisplay();
+                
+                // Show notification
+                notificationMessage.textContent = `${product.title} has been added to your cart.`;
+                cartNotification.classList.add('show');
+                
+                // Auto hide after 3 seconds
+                setTimeout(() => {
+                    cartNotification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // View details button event
+            viewDetailsButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productElement = this.closest('.product');
+                    const productId = productElement.getAttribute('data-id');
+                    currentProductId = productId;
+                    showProductDetails(productId);
+                });
+            });
+            
+            // Show product details in modal
+            function showProductDetails(productId) {
+                const product = productDetails[productId];
+                if (!product) return;
+                
+                // Populate modal with product data
+                document.getElementById('modalProductTitle').textContent = product.title;
+                document.getElementById('modalProductPrice').textContent = product.price;
+                document.getElementById('modalProductImage').src = product.image;
+                document.getElementById('modalProductDescription').textContent = product.description;
+                document.getElementById('modalProductBrand').textContent = product.brand;
+                document.getElementById('modalProductCategory').textContent = product.category;
+                document.getElementById('modalProductRelease').textContent = product.release;
+                document.getElementById('modalProductStorage').textContent = product.storage;
+                document.getElementById('modalProductGraphics').textContent = product.graphics;
+                document.getElementById('modalProductFPS').textContent = product.fps;
+                document.getElementById('modalProductConnectivity').textContent = product.connectivity;
+                
+                // Populate features list
+                const featuresList = document.getElementById('modalProductFeatures');
+                featuresList.innerHTML = '';
+                product.features.forEach(feature => {
+                    const li = document.createElement('li');
+                    li.textContent = feature;
+                    featuresList.appendChild(li);
+                });
+                
+                // Show the modal
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+            
+            // Close modal
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+            });
+            
+            // Close modal if clicked outside
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Add to cart from modal
+            modalAddToCart.addEventListener('click', function() {
+                if (currentProductId) {
+                    addToCart(currentProductId);
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Download product info
+            modalDownload.addEventListener('click', function() {
+                if (currentProductId) {
+                    downloadProductInfo(currentProductId);
+                }
+            });
+            
+            // Download product info function
+            function downloadProductInfo(productId) {
+                const product = productDetails[productId];
+                if (!product) return;
+                
+                // Create text content for download
+                let textContent = `GameHub Product Information\n`;
+                textContent += `============================\n\n`;
+                textContent += `Product: ${product.title}\n`;
+                textContent += `Price: ${product.price}\n`;
+                textContent += `Brand: ${product.brand}\n`;
+                textContent += `Category: ${product.category}\n`;
+                textContent += `Release Date: ${product.release}\n\n`;
+                textContent += `Description:\n${product.description}\n\n`;
+                textContent += `Specifications:\n`;
+                textContent += `- Storage: ${product.storage}\n`;
+                textContent += `- Graphics: ${product.graphics}\n`;
+                textContent += `- FPS: ${product.fps}\n`;
+                textContent += `- Connectivity: ${product.connectivity}\n\n`;
+                textContent += `Key Features:\n`;
+                product.features.forEach(feature => {
+                    textContent += `• ${feature}\n`;
+                });
+                textContent += `\nImage URL: ${product.image}\n`;
+                textContent += `\nThank you for your interest in GameHub products!\n`;
+                
+                // Create a Blob with the text content
+                const blob = new Blob([textContent], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                
+                // Create a download link and trigger the download
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${product.title.replace(/\s+/g, '_')}_Info.txt`;
+                document.body.appendChild(a);
+                a.click();
+                
+                // Clean up
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 100);
+                
+                // Show download notification
+                downloadMessage.textContent = `${product.title} information downloaded.`;
+                downloadNotification.classList.add('show');
+                
+                // Auto hide after 3 seconds
+                setTimeout(() => {
+                    downloadNotification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Payment method selection
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    // Remove selected class from all methods
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    
+                    // Add selected class to clicked method
+                    this.classList.add('selected');
+                    
+                    // Get the payment method
+                    selectedPaymentMethod = this.getAttribute('data-method');
+                    
+                    // Hide all payment details
+                    document.querySelectorAll('.payment-details').forEach(detail => {
+                        detail.classList.remove('active');
+                    });
+                    
+                    // Show the selected payment details
+                    document.getElementById(`${selectedPaymentMethod}-details`).classList.add('active');
+                    
+                    // Show COD info if applicable
+                    const codInfo = document.querySelector('.cod-info');
+                    if (codInfo) {
+                        if (selectedPaymentMethod === 'cod') {
+                            codInfo.style.display = 'block';
+                        } else {
+                            codInfo.style.display = 'none';
+                        }
+                    }
+                    
+                    // Update cart to reflect potential COD fee
+                    updateCartDisplay();
+                });
+            });
+            
+            // Credit card input formatting and validation
+            const cardNumberInput = document.getElementById('card-number');
+            const cardNameInput = document.getElementById('card-name');
+            const expiryInput = document.getElementById('expiry');
+            const cvvInput = document.getElementById('cvv');
+            
+            if (cardNumberInput) {
+                cardNumberInput.addEventListener('input', function(e) {
+                    // Format card number with spaces
+                    let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                    let formattedValue = '';
+                    
+                    for (let i = 0; i < value.length; i++) {
+                        if (i > 0 && i % 4 === 0) formattedValue += ' ';
+                        formattedValue += value[i];
+                    }
+                    
+                    e.target.value = formattedValue;
+                    
+                    // Update visual card
+                    document.getElementById('card-number-visual').textContent = 
+                        formattedValue || '**** **** **** ****';
+                });
+                
+                cardNameInput.addEventListener('input', function(e) {
+                    document.getElementById('card-name-visual').textContent = 
+                        e.target.value.toUpperCase() || 'FULL NAME';
+                });
+                
+                expiryInput.addEventListener('input', function(e) {
+                    // Format expiry date
+                    let value = e.target.value.replace(/\//g, '').replace(/[^0-9]/gi, '');
+                    
+                    if (value.length > 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    }
+                    
+                    e.target.value = value;
+                    document.getElementById('card-expiry-visual').textContent = value || 'MM/YY';
+                });
+                
+                cvvInput.addEventListener('focus', function() {
+                    document.querySelector('.credit-card').style.transform = 'rotateY(180deg)';
+                });
+                
+                cvvInput.addEventListener('blur', function() {
+                    document.querySelector('.credit-card').style.transform = 'rotateY(0deg)';
+                });
+            }
+            
+            // Place order button event
+            placeOrderBtn.addEventListener('click', function() {
+                // Validate form
+                const fullName = document.getElementById('full-name').value;
+                const email = document.getElementById('email').value;
+                const address = document.getElementById('address').value;
+                const city = document.getElementById('city').value;
+                const zip = document.getElementById('zip').value;
+                const phone = document.getElementById('phone').value;
+                
+                if (!fullName || !email || !address || !city || !zip || !phone) {
+                    alert('Please fill out all required customer information fields.');
+                    return;
+                }
+                
+                if (!selectedPaymentMethod) {
+                    alert('Please select a payment method.');
+                    return;
+                }
+                
+                // Validate payment details based on selected method
+                if (selectedPaymentMethod === 'credit-card') {
+                    const cardNumber = document.getElementById('card-number').value;
+                    const cardName = document.getElementById('card-name').value;
+                    const expiry = document.getElementById('expiry').value;
+                    const cvv = document.getElementById('cvv').value;
+                    
+                    if (!cardNumber || !cardName || !expiry || !cvv) {
+                        alert('Please fill out all credit card details.');
+                        return;
+                    }
+                    
+                    // Simple card validation
+                    if (cardNumber.replace(/\s/g, '').length < 16) {
+                        alert('Please enter a valid card number.');
+                        return;
+                    }
+                    
+                    if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+                        alert('Please enter a valid expiry date (MM/YY).');
+                        return;
+                    }
+                    
+                    if (cvv.length < 3) {
+                        alert('Please enter a valid CVV.');
+                        return;
+                    }
+                }
+                
+                // Show processing animation
+                document.getElementById('payment-processing').style.display = 'block';
+                placeOrderBtn.disabled = true;
+                
+                // Process order (simulate API call)
+                setTimeout(processOrder, 2000);
+            });
+            
+            // Process order function
+            function processOrder() {
+                // Hide processing animation
+                document.getElementById('payment-processing').style.display = 'none';
+                placeOrderBtn.disabled = false;
+                
+                // Show success notification with appropriate message
+                let paymentMethodText = '';
+                switch(selectedPaymentMethod) {
+                    case 'credit-card':
+                        paymentMethodText = 'via Credit Card';
+                        break;
+                    case 'paypal':
+                        paymentMethodText = 'via PayPal';
+                        break;
+                    case 'apple-pay':
+                        paymentMethodText = 'via Apple Pay';
+                        break;
+                    case 'cod':
+                        paymentMethodText = 'with Cash on Delivery';
+                        break;
+                }
+                
+                document.getElementById('orderMessage').textContent = 
+                    `Your order has been placed successfully ${paymentMethodText}.`;
+                
+                orderNotification.classList.add('show');
+                
+                // Clear cart
+                cartItems = [];
+                saveCart();
+                updateCartDisplay();
+                
+                // Reset form
+                document.getElementById('full-name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('address').value = '';
+                document.getElementById('city').value = '';
+                document.getElementById('zip').value = '';
+                document.getElementById('phone').value = '';
+                
+                // Reset payment method
+                paymentMethods.forEach(m => m.classList.remove('selected'));
+                document.querySelectorAll('.payment-details').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                selectedPaymentMethod = '';
+                
+                // Auto hide after 5 seconds
+                setTimeout(() => {
+                    orderNotification.classList.remove('show');
+                }, 5000);
+            }
+            
+            // View More Button functionality
+            viewMoreBtn.addEventListener('click', function() {
+                additionalProducts.classList.add('show');
+                viewMoreBtn.style.display = 'none';
+            });
+            
+            // Add event listeners to additional products
+            function initAdditionalProducts() {
+                const additionalProductButtons = additionalProducts.querySelectorAll('.add-to-cart, .view-details');
+                
+                additionalProductButtons.forEach(button => {
+                    if (button.classList.contains('add-to-cart')) {
+                        button.addEventListener('click', function() {
+                            const productElement = this.closest('.product');
+                            const productId = productElement.getAttribute('data-id');
+                            addToCart(productId);
+                        });
+                    } else if (button.classList.contains('view-details')) {
+                        button.addEventListener('click', function() {
+                            const productElement = this.closest('.product');
+                            const productId = productElement.getAttribute('data-id');
+                            currentProductId = productId;
+                            showProductDetails(productId);
+                        });
+                    }
+                });
+            }
+            
+            // Close notification manually
+            closeNotification.addEventListener('click', function() {
+                cartNotification.classList.remove('show');
+            });
+            
+            closeDownloadNotification.addEventListener('click', function() {
+                downloadNotification.classList.remove('show');
+            });
+            
+            closeOrderNotification.addEventListener('click', function() {
+                orderNotification.classList.remove('show');
+            });
+            
+            // Initialize cart display
+            updateCartDisplay();
+            
+            // Initialize additional products
+            initAdditionalProducts();
+        });
+        
+document.getElementById("place-order-btn").addEventListener("click", function (e) {
+    e.preventDefault(); // بٹن کا ڈیفالٹ ایکشن روکیں
+
+    let emailField = document.getElementById("email");
+    let emailValue = emailField.value.trim();
+    let errorMsg = document.getElementById("email-error");
+
+    // اگر error span نہیں ہے تو نیا بنا لیں
+    if (!errorMsg) {
+        errorMsg = document.createElement("span");
+        errorMsg.id = "email-error";
+        errorMsg.style.color = "red";
+        errorMsg.style.fontSize = "14px";
+        errorMsg.style.display = "block";
+        emailField.parentNode.appendChild(errorMsg);
+    }
+
+    if (!emailValue.includes("@")) {
+        errorMsg.textContent = "Please enter a valid email with '@'";
+        emailField.focus();
+        return; // یہ روک دے گا تاکہ آرڈر پلیس نہ ہو
+    } else {
+        errorMsg.textContent = ""; // error ہٹا دے
+    }
+
+      
+}); // اگر ای میل صحیح ہے تو یہاں آپ آرڈر پلیس کر سکتے ہ
+
+
+    </script>
+</body>
+</html>

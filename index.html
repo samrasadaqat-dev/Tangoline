@@ -1,0 +1,3950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamehub Premium Games & Consoles</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All the existing CSS remains unchanged with additions for new features */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --email: #9b59b6;
+            --warning: #f39c12;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--dark));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .search-cart {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 8px 15px;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .search-box:focus-within {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 15px rgba(231, 76, 60, 0.2);
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            width: 180px;
+            font-size: 16px;
+            padding: 2px 5px;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-box button {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0 5px;
+            transition: transform 0.2s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.1);
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+            margin-top: 5px;
+            border-top: 2px solid var(--secondary);
+        }
+        
+        .search-suggestions.visible {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .search-suggestion {
+            padding: 12px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            transition: all 0.2s;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .search-suggestion:hover {
+            background: #f0f7ff;
+            padding-left: 20px;
+        }
+        
+        .search-suggestion:last-child {
+            border-bottom: none;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .search-suggestion i {
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .cart-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+        }
+
+        .cart-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 1s ease-in-out;
+        }
+        .hero-slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .hero-slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            width: 100%;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        .btn {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .slider-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .slider-dot.active {
+            background: #e74c3c;
+        }
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: background 0.3s;
+        }
+        .slider-nav:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+        .slider-prev {
+            left: 20px;
+        }
+        .slider-next {
+            right: 20px;
+        }
+
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: white;
+            border: 2px solid var(--primary);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .brands {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            background: white;
+            padding: 10px 20px;
+            border-Radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand:hover, .brand.active {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: var(--primary);
+            color: white;
+        }
+
+        .brand img {
+            height: 24px;
+        }
+
+        /* Products Section */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            padding: 15px;
+            background: linear-gradient(145deg, #f9f9f9, #f0f0f0);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background: white;
+            padding: 5px;
+        }
+
+        .product:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .product-features {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .product-features li {
+            margin-bottom: 5px;
+            list-style-type: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-features li:before {
+            content: '•';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .view-details {
+            background: var(--accent);
+            color: white;
+        }
+
+        .view-details:hover {
+            background: #2980b9;
+        }
+
+        .add-to-cart {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .add-to-cart:hover {
+            background: #c0392b;
+        }
+
+        /* Search results info */
+        .search-results-info {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            color: var(--dark);
+            display: none;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+            display: none;
+        }
+        
+        .no-results i {
+            font-size: 48px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .no-results h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .no-results p {
+            color: #777;
+        }
+
+        /* Product Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 40px auto;
+            border-radius: 10px;
+            max-width: 900px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .modal-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .modal-body {
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .modal-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-video {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-video video {
+            width: 100%;
+            display: block;
+        }
+
+        .modal-details {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .modal-price {
+            font-size: 28px;
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .specs-table th {
+            width: 40%;
+            color: var(--dark);
+        }
+
+        .modal-features {
+            margin-bottom: 20px;
+        }
+
+        .modal-features h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .modal-features ul {
+            padding-left: 20px;
+        }
+
+        .modal-features li {
+            margin-bottom: 8px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .download-info {
+            background: var(--success);
+            color: white;
+        }
+
+        .download-info:hover {
+            background: #219653;
+        }
+        
+        .feedback-info {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .feedback-info:hover {
+            background: #e67e22;
+        }
+
+        /* Feedback Modal */
+        .feedback-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1010;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .feedback-modal-content {
+            background-color: white;
+            margin: 40px auto;
+            border-radius: 10px;
+            max-width: 600px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+        }
+
+        .feedback-modal-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feedback-modal-title {
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        .close-feedback-modal {
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-feedback-modal:hover {
+            color: var(--secondary);
+        }
+
+        .feedback-modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            height: 120px;
+        }
+
+        .rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+            margin: 10px 0;
+        }
+
+        .rating input {
+            display: none;
+        }
+
+        .rating label {
+            cursor: pointer;
+            font-size: 24px;
+            color: #ddd;
+            transition: color 0.2s;
+        }
+
+        .rating input:checked ~ label,
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: #ffc107;
+        }
+
+        .submit-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Compare Section */
+        .compare {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .compare-table th, .compare-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .compare-table th {
+            background: var(--primary);
+            color: white;
+        }
+
+        .compare-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            background: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Add to Cart Popup Notification */
+        .cart-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .cart-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .cart-notification i {
+            font-size: 24px;
+            color: var(--secondary);
+        }
+
+        .cart-notification-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-notification h4 {
+            margin-bottom: 5px;
+        }
+
+        .cart-notification-close {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* Download Notification */
+        .download-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.4s ease;
+        }
+
+        .download-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Feedback Notification */
+        .feedback-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--warning);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.4s ease;
+        }
+
+        .feedback-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chatbot-button {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.05);
+            background-color: #c0392b;
+        }
+
+        .chatbot-button i {
+            font-size: 24px;
+            color: white;
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .chatbot-window.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(to right, var(--primary), var(--dark));
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .chatbot-close {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin-bottom: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .bot-message {
+            background-color: #f0f2f5;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            background-color: var(--accent);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background-color: white;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chatbot-input button:hover {
+            background: #2980b9;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Booking Popup Styles */
+        .booking-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .booking-popup-content {
+            background-color: white;
+            margin: 40px auto;
+            border-radius: 10px;
+            max-width: 600px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s;
+            position: relative;
+        }
+
+        .booking-popup-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            background: linear-gradient(to right, var(--primary), var(--dark));
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .booking-popup-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .close-booking-popup {
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            transition: color 0.3s;
+        }
+
+        .close-booking-popup:hover {
+            color: var(--secondary);
+        }
+
+        .booking-popup-body {
+            padding: 20px;
+        }
+
+        .booking-games {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .booking-game {
+            flex: 1;
+            min-width: 250px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .booking-game:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .booking-game.selected {
+            border-color: var(--secondary);
+            background-color: rgba(231, 76, 60, 0.05);
+        }
+
+        .booking-game img {
+            width: 100%;
+            max-height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .booking-game h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .booking-game p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .booking-form {
+            margin-top: 20px;
+        }
+
+        .booking-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .booking-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .booking-form input, .booking-form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .booking-form button {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .booking-form button:hover {
+            background: #c0392b;
+        }
+
+        .booking-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.4s ease;
+        }
+
+        .booking-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions .action-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .footer-column {
+                min-width: 100%;
+            }
+            
+            .chatbot-window {
+                width: 300px;
+                height: 400px;
+                right: -20px;
+            }
+
+            .slider-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .hero-content {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .booking-games {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .product {
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            
+            .modal-content {
+                margin: 20px auto;
+            }
+            
+            .modal-header {
+                padding: 15px;
+            }
+            
+            .modal-body {
+                padding: 15px;
+                gap: 20px;
+            }
+            
+            .feedback-notification, .download-notification {
+                left: 20px;
+                right: 20px;
+                bottom: 70px;
+            }
+            
+            .chatbot-window {
+                width: 280px;
+                height: 380px;
+                right: -40px;
+            }
+            
+            .slider-nav {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .slider-prev {
+                left: 10px;
+            }
+            
+            .slider-next {
+                right: 10px;
+            }
+        }
+         @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions .action-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .footer-column {
+                min-width: 100%;
+            }
+            
+            .chatbot-window {
+                width: 300px;
+                height: 400px;
+                right: -20px;
+            }
+
+            .slider-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .hero-content {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .product {
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            
+            .modal-content {
+                margin: 20px auto;
+            }
+            
+            .modal-header {
+                padding: 15px;
+            }
+            
+            .modal-body {
+                padding: 15px;
+                gap: 20px;
+            }
+            
+            .feedback-notification, .download-notification {
+                left: 20px;
+                right: 20px;
+                bottom: 70px;
+            }
+            
+            .chatbot-window {
+                width: 280px;
+                height: 380px;
+                right: -40px;
+            }
+            
+            .slider-nav {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .slider-prev {
+                left: 10px;
+            }
+            
+            .slider-next {
+                right: 10px;
+            }
+        }
+         @media (max-width: 480px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions .action-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .footer-column {
+                min-width: 100%;
+            }
+            
+            .chatbot-window {
+                width: 300px;
+                height: 400px;
+                right: -20px;
+            }
+
+            .slider-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .hero-content {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+        }
+        @media (max-width: 1020px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions .action-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .footer-column {
+                min-width: 100%;
+            }
+            
+            .chatbot-window {
+                width: 300px;
+                height: 400px;
+                right: -20px;
+            }
+
+            .slider-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .hero-content {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+        }
+        @media (max-width: 1073px) {
+
+            .header-content { 
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions .action-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .footer-column {
+                min-width: 100%;
+            }
+            
+            .chatbot-window {
+                width: 300px;
+                height: 400px;
+                right: -20px;
+            }
+
+            .slider-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .hero-content {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-gamepad fa-2x" style="color: #e74c3c;"></i>
+                <div class="logo-text">Game<span>Hub</span></div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="compair.html">Compare</a></li>
+                    <li><a href="singup.html">Sign Up</a></li>
+                    <li><a href="contactus.html">Contact Us</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-cart">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search games, consoles, accessories...">
+                    <button id="searchButton"><i class="fas fa-search"></i></button>
+                    <div class="search-suggestions" id="searchSuggestions">
+                        <div class="search-suggestion" data-search="ps"><i class="fab fa-playstation"></i> PlayStation</div>
+                        <div class="search-suggestion" data-search="xbox"><i class="fab fa-xbox"></i> Xbox</div>
+                        <div class="search-suggestion" data-search="nintendo"><i class="fas fa-gamepad"></i> Nintendo</div>
+                        <div class="search-suggestion" data-search="pc"><i class="fas fa-desktop"></i> PC Gaming</div>
+                        <div class="search-suggestion" data-search="console"><i class="fas fa-tv"></i> Consoles</div>
+                        <div class="search-suggestion" data-search="videogame"><i class="fas fa-compact-disc"></i> Video Games</div>
+                        <div class="search-suggestion" data-search="accessory"><i class="fas fa-headset"></i> Accessories</div>
+                        <div class="search-suggestion" data-search="god of war"><i class="fas fa-search"></i> God of War</div>
+                        <div class="search-suggestion" data-search="forza"><i class="fas fa-search"></i> Forza Horizon</div>
+                        <div class="search-suggestion" data-search="mario"><i class="fas fa-search"></i> Mario Kart</div>
+                        <div class="search-suggestion" data-search="cyberpunk"><i class="fas fa-search"></i> Cyberpunk 2077</div>
+                        <div class="search-suggestion" data-search="steering wheel"><i class="fas fa-search"></i> Steering Wheels</div>
+                        <div class="search-suggestion" data-search="headset"><i class="fas fa-headset"></i> Headsets</div>
+                    </div>
+                </div>
+                <a href="cart.html" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION START -->
+    <section class="hero" id="home">
+        <div class="hero-slider" id="heroSlider">
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1598550476439-6847785fcea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Next Gen Gaming Experience</h1>
+            <p>Discover the latest consoles and video games from top brands with exclusive deals</p>
+            <a href="#products" class="btn">Explore Products</a>
+        </div> 
+
+        <button class="slider-nav slider-prev" id="sliderPrev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav slider-next" id="sliderNext">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="slider-controls" id="sliderDots"></div> 
+    </section> 
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            
+            <div class="search-results-info" id="searchResultsInfo"></div>
+            
+            <div class="categories">
+                <button class="category-btn active" data-category="all">All Products</button>
+                <button class="category-btn" data-category="console">Consoles</button>
+                <button class="category-btn" data-category="videogame">Video Games</button>
+                <button class="category-btn" data-category="accessory">Accessories</button>
+            </div>
+            
+            <div class="brands">
+                <div class="brand active" data-brand="all">
+                    <i class="fas fa-th-large" style="color: #555; font-size: 24px;"></i>
+                    <span>All Brands</span>
+                </div>
+                <div class="brand" data-brand="playstation">
+                    <i class="fab fa-playstation" style="color: #003791; font-size: 24px;"></i>
+                    <span>PlayStation</span>
+                </div>
+                <div class="brand" data-brand="xbox">
+                    <i class="fab fa-xbox" style="color: #107c10; font-size: 24px;"></i>
+                    <span>Xbox</span>
+                </div>
+                <div class="brand" data-brand="nintendo">
+                    <i class="fas fa-gamepad" style="color: #ff0000; font-size: 24px;"></i>
+                    <span>Nintendo</span>
+                </div>
+                <div class="brand" data-brand="pc">
+                    <i class="fas fa-desktop" style="color: #555; font-size: 24px;"></i>
+                    <span>PC Gaming</span>
+                </div>
+            </div>
+            
+            <div class="products">
+                <!-- Product 1 - PlayStation Console -->
+                <div class="product" data-category="console" data-brand="playstation" data-id="1">
+                    <div class="product-image-container">
+                        <span class="product-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1352&q=80" alt="PlayStation 5" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">PlayStation 5 Console</h3>
+                        <p class="product-price">$499.99</p>
+                        <ul class="product-features">
+                            <li>Ultra-high speed SSD</li>
+                            <li>Integrated I/O</li>
+                            <li>Ray tracing</li>
+                            <li>4K/120fps support</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 - Xbox Console -->
+                <div class="product" data-category="console" data-brand="xbox" data-id="2">
+                    <div class="product-image-container">
+                        <span class="product-badge">Popular</span>
+                        <img src="https://assets.xboxservices.com/assets/04/72/04727f03-635d-46ca-ae42-4c184c3dd40b.jpg?n=358800_Page-Hero-1084_1920x777.jpg" alt="Xbox Series X" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Xbox Series X</h3>
+                        <p class="product-price">$499.99</p>
+                        <ul class="product-features">
+                            <li>12 Teraflops Processing Power</li>
+                            <li>1TB Custom SSD</li>
+                            <li>4K Gaming at 60fps</li>
+                            <li>Backward Compatibility</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 - Nintendo Console -->
+                <div class="product" data-category="console" data-brand="nintendo" data-id="3">
+                    <div class="product-image-container">
+                        <span class="product-badge">Best Seller</span>
+                        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1355&q=80" alt="Nintendo Switch" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Nintendo Switch OLED</h3>
+                        <p class="product-price">$349.99</p>
+                        <ul class="product-features">
+                            <li>7-inch OLED screen</li>
+                            <li>64 GB internal storage</li>
+                            <li>Enhanced audio</li>
+                            <li>Wired LAN port</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 - PlayStation Video Game -->
+                <div class="product" data-category="videogame" data-brand="playstation" data-id="4">
+                    <div class="product-image-container">
+                        <span class="product-badge">Exclusive</span>
+                        <img src="https://gameroom.lv/101712/marvels-spider-man-miles-morales.jpg" alt="Spider-Man Game" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Spider-Man: Miles Morales</h3>
+                        <p class="product-price">$69.99</p>
+                        <ul class="product-features">
+                            <li>PS5 Exclusive</li>
+                            <li>Expanded Marvel's Spider-Man universe</li>
+                            <li>Stunning visuals</li>
+                            <li>Expanded gameplay</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 - Xbox Video Game -->
+                <div class="product" data-category="videogame" data-brand="xbox" data-id="5">
+                    <div class="product-image-container">
+                        <span class="product-badge">Exclusive</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0krnHsncT4smOjDx7Gp0gsmcy5pq_UIfh-w&s" alt="Halo Infinite" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Halo Infinite</h3>
+                        <p class="product-price">$59.99</p>
+                        <ul class="product-features">
+                            <li>Xbox Exclusive</li>
+                            <li>Master Chief's next adventure</li>
+                            <li>Multiplayer mode</li>
+                            <li>Open world gameplay</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 - Nintendo Video Game -->
+                <div class="product" data-category="videogame" data-brand="nintendo" data-id="6">
+                    <div class="product-image-container">
+                        <span class="product-badge">Exclusive</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7asHtFh-SqYNvM8FA97clQE4j5Xb2PIUatQ&s" alt="Zelda: Tears of the Kingdom" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Zelda: Tears of the Kingdom</h3>
+                        <p class="product-price">$59.99</p>
+                        <ul class="product-features">
+                            <li>Nintendo Switch Exclusive</li>
+                            <li>Sequel to Breath of the Wild</li>
+                            <li>Expanded open world</li>
+                            <li>New abilities and puzzles</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 7 - PC Gaming Console -->
+                <div class="product" data-category="console" data-brand="pc" data-id="7">
+                    <div class="product-image-container">
+                        <span class="product-badge">Premium</span>
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1350&q=80" alt="Gaming PC" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Alienware Gaming PC</h3>
+                        <p class="product-price">$1499.99</p>
+                        <ul class="product-features">
+                            <li>Intel i9 Processor</li>
+                            <li>NVIDIA RTX 4080</li>
+                            <li>32GB DDR5 RAM</li>
+                            <li>2TB SSD Storage</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 8 - PC Gaming Accessory -->
+                <div class="product" data-category="accessory" data-brand="pc" data-id="8">
+                    <div class="product-image-container">
+                        <span class="product-badge">Mechanical</span>
+                        <img src="https://powergpu.com/wp-content/uploads/2024/05/AMD-Elite-10-scaled.jpg" alt="Gaming Keyboard" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Gaming PC</h3>
+                        <p class="product-price">$129.99</p>
+                        <ul class="product-features">
+                            <li>RGB Backlighting</li>
+                            <li>Cherry MX Switches</li>
+                            <li>Anti-ghosting</li>
+                            <li>Programmable Macros</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 9 - Gaming Laptop -->
+                <div class="product" data-category="console" data-brand="pc" data-id="9">
+                    <div class="product-image-container">
+                        <span class="product-badge">Portable</span>
+                        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1350&q=80" alt="Gaming Laptop" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Gaming Laptop</h3>
+                        <p class="product-price">$1299.99</p>
+                        <ul class="product-features">
+                            <li>15.6-inch 144Hz Display</li>
+                            <li>Intel i7 Processor</li>
+                            <li>16GB DDR5 RAM</li>
+                            <li>NVIDIA RTX 4060</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 10 - PlayStation Game (God of War Ragnarok) -->
+                <div class="product" data-category="videogame" data-brand="playstation" data-id="10">
+                    <div class="product-image-container">
+                        <span class="product-badge">Exclusive</span>
+                        <img src="https://image.api.playstation.com/vulcan/ap/rnd/202207/1210/4xJ8XB3bi888QTLZYdl7Oi0s.png" alt="God of War Ragnarok" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">God of War Ragnarok</h3>
+                        <p class="product-price">$69.99</p>
+                        <ul class="product-features">
+                            <li>PS5 Exclusive</li>
+                            <li>Epic Norse mythology adventure</li>
+                            <li>Stunning graphics</li>
+                            <li>Expanded combat system</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 11 - Xbox Game (Forza Horizon 5) -->
+                <div class="product" data-category="videogame" data-brand="xbox" data-id="11">
+                    <div class="product-image-container">
+                        <span class="product-badge">Exclusive</span>
+                        <img src="https://cdn.forza.net/strapi-uploads/assets/FH_5_Series20_group_01_16x9_WM_415e9e63e2.jpg" alt="Forza Horizon 5" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Forza Horizon 5</h3>
+                        <p class="product-price">$59.99</p>
+                        <ul class="product-features">
+                            <li>Xbox Exclusive</li>
+                            <li>Open world racing in Mexico</li>
+                            <li>500+ cars</li>
+                            <li>4K/60fps on Series X</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 12 - Nintendo Game (Mario Kart 8 Deluxe) -->
+                <div class="product" data-category="videogame" data-brand="nintendo" data-id="12">
+                    <div class="product-image-container">
+                        <span class="product-badge">Family Fun</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSukQSRGkrff0ZiRjcyuoK0ApxgpuzFqtBsDw&s" alt="Mario Kart 8 Deluxe" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Mario Kart 8 Deluxe</h3>
+                        <p class="product-price">$59.99</p>
+                        <ul class="product-features">
+                            <li>Nintendo Switch Exclusive</li>
+                            <li>48 tracks, 42 characters</li>
+                            <li>Local and online multiplayer</li>
+                            <li>Battle mode included</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 13 - PC Game (Cyberpunk 2077) -->
+                <div class="product" data-category="videogame" data-brand="pc" data-id="13">
+                    <div class="product-image-container">
+                        <span class="product-badge">RPG</span>
+                        <img src="https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/1000002644.jpg" alt="Cyberpunk 2077" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Cyberpunk 2077</h3>
+                        <p class="product-price">$49.99</p>
+                        <ul class="product-features">
+                            <li>Open-world RPG</li>
+                            <li>Futuristic Night City</li>
+                            <li>Deep character customization</li>
+                            <li>Ray tracing support</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 14 - Logitech Steering Wheel (Xbox/PC) -->
+                <div class="product" data-category="accessory" data-brand="xbox" data-id="14">
+                    <div class="product-image-container">
+                        <span class="product-badge">Racing</span>
+                        <img src="https://www.ifixmobiles.ae/image/cache/catalog/logitech%20g923%20xbox.%20wind-1500x1500.JPG" alt="Logitech G923 Racing Wheel" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Logitech G923 Racing Wheel</h3>
+                        <p class="product-price">$349.99</p>
+                        <ul class="product-features">
+                            <li>Compatible with Xbox & PC</li>
+                            <li>TrueForce haptic feedback</li>
+                            <li>Premium leather wheel</li>
+                            <li>Programmable dual clutch</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 15 - Logitech Steering Wheel (PS5/PC) -->
+                <div class="product" data-category="accessory" data-brand="playstation" data-id="15">
+                    <div class="product-image-container">
+                        <span class="product-badge">Racing</span>
+                        <img src="https://www.skygames.com.pk/wp-content/uploads/2022/09/logitech-g29-racing-wheel-ps5-ps4-pc.png" alt="Logitech G29 Racing Wheel" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Logitech G29 Racing Wheel</h3>
+                        <p class="product-price">$299.99</p>
+                        <ul class="product-features">
+                            <li>Compatible with PS5 & PC</li>
+                            <li>Dual-motor force feedback</li>
+                            <li>Stainless steel paddle shifters</li>
+                            <li>Responsive pedal unit</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 16 - PC Steering Wheel -->
+                <div class="product" data-category="accessory" data-brand="pc" data-id="16">
+                    <div class="product-image-container">
+                        <span class="product-badge">Premium</span>
+                        <img src="https://i5.walmartimages.com/asr/dc591f9f-a2d4-43f2-bef3-abe311ddba5d.69e1799e0257a71f17e929133a03f607.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF" alt="Thrustmaster T300 RS" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Thrustmaster T300 RS GT</h3>
+                        <p class="product-price">$399.99</p>
+                        <ul class="product-features">
+                            <li>Compatible with PC</li>
+                            <li>Brushless servo motor</li>
+                            <li>1080° force feedback</li>
+                            <li>GT-style pedal set</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 17 - Xbox Headset -->
+                <div class="product" data-category="accessory" data-brand="xbox" data-id="17">
+                    <div class="product-image-container">
+                        <span class="product-badge">Wireless</span>
+                        <img src="https://www.yowd.io/cdn/shop/files/XboxStereoSeries4.png?v=1700145483" alt="Xbox  Headset" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Xbox  Headset</h3>
+                        <p class="product-price">$99.99</p>
+                        <ul class="product-features">
+                            <li>Designed for Xbox Series X|S</li>
+                            <li>Wireless connectivity</li>
+                            <li>Spatial sound support</li>
+                            <li>15-hour battery life</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 18 - PS5 Earbuds -->
+                <div class="product" data-category="accessory" data-brand="playstation" data-id="18">
+                    <div class="product-image-container">
+                        <span class="product-badge">Wireless</span>
+                        <img src="https://i.ebayimg.com/images/g/nPgAAOSwLCNlhK~V/s-l1200.png" alt="Pulse Explore Earbuds" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Pulse Explore Wireless Earbuds</h3>
+                        <p class="product-price">$199.99</p>
+                        <ul class="product-features">
+                            <li>Designed for PS5</li>
+                            <li>Planar magnetic drivers</li>
+                            <li>AI-enhanced noise rejection</li>
+                            <li>Dual connectivity</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 19 - PC Gaming Headset -->
+                <div class="product" data-category="accessory" data-brand="pc" data-id="19">
+                    <div class="product-image-container">
+                        <span class="product-badge">Pro Gaming</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScY1bu0wj_7rQQpor8M3Olc-1ZbefHd6Zp9g&s" alt="Logitech G Pro X Headset" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Logitech G Pro X Headset</h3>
+                        <p class="product-price">$129.99</p>
+                        <ul class="product-features">
+                            <li>Designed for PC Gaming</li>
+                            <li>7.1 surround sound</li>
+                            <li>Blue VO!CE microphone technology</li>
+                            <li>DTS Headphone:X 2.0</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 20 - Nintendo Headset -->
+                <div class="product" data-category="accessory" data-brand="nintendo" data-id="20">
+                    <div class="product-image-container">
+                        <span class="product-badge">Comfort</span>
+                        <img src="https://images.mobilefun.co.uk/graphics/productgalleries/84767/k.jpg" alt="Nintendo Switch Gaming Headset" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Nintendo Switch Gaming Headset</h3>
+                        <p class="product-price">$59.99</p>
+                        <ul class="product-features">
+                            <li>Designed for Nintendo Switch</li>
+                            <li>3.5mm wired connection</li>
+                            <li>Adjustable headband</li>
+                            <li>Noise-canceling microphone</li>
+                        </ul>
+                        <div class="product-actions">
+                            <button class="action-btn view-details">View Details</button>
+                            <button class="action-btn add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="no-results" id="noResults">
+                <i class="fas fa-search"></i>
+                <h3>No products found</h3>
+                <p>Sorry, we couldn't find any products matching your search</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalProductTitle">Product Title</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalProductImage" src="" alt="Product Image">
+                    <div class="modal-video" id="modalProductVideo">
+                        <!-- Video will be inserted here by JavaScript -->
+                    </div>
+                </div>
+                <div class="modal-details">
+                    <p class="modal-price" id="modalProductPrice">$0.00</p>
+                    <p class="modal-description" id="modalProductDescription">
+                        Product description will appear here.
+                    </p>
+                    
+                    <h3>Specifications</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <th>Brand</th>
+                            <td id="modalProductBrand">-</td>
+                        </tr>
+                        <tr>
+                            <th>Category</th>
+                            <td id="modalProductCategory">-</td>
+                        </tr>
+                        <tr>
+                            <th>Release Date</th>
+                            <td id="modalProductRelease">-</td>
+                        </tr>
+                        <tr>
+                            <th>Storage</th>
+                            <td id="modalProductStorage">-</td>
+                        </tr>
+                        <tr>
+                            <th>Graphics</th>
+                            <td id="modalProductGraphics">-</td>
+                        </tr>
+                        <tr>
+                            <th>FPS</th>
+                            <td id="modalProductFPS">-</td>
+                        </tr>
+                        <tr>
+                            <th>Connectivity</th>
+                            <td id="modalProductConnectivity">-</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="modal-features">
+                        <h4>Key Features</h4>
+                        <ul id="modalProductFeatures">
+                            <!-- Features will be populated by JavaScript -->
+                        </ul>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="action-btn add-to-cart" id="modalAddToCart">Add to Cart</button>
+                        <button class="action-btn download-info" id="modalDownload">
+                            <i class="fas fa-download"></i> Download Info
+                        </button>
+                        <button class="action-btn feedback-info" id="modalFeedback">
+                            <i class="fas fa-comment"></i> Feedback
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="feedback-modal" id="feedbackModal">
+        <div class="feedback-modal-content">
+            <div class="feedback-modal-header">
+                <h2 class="feedback-modal-title">Product Feedback</h2>
+                <span class="close-feedback-modal">&times;</span>
+            </div>
+            <div class="feedback-modal-body">
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label for="feedbackName">Your Name</label>
+                        <input type="text" id="feedbackName" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackEmail">Your Email</label>
+                        <input type="email" id="feedbackEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <div class="rating">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5">★</label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4">★</label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3">★</label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2">★</label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1">★</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackMessage">Your Feedback</label>
+                        <textarea id="feedbackMessage" required placeholder="Share your experience with this product..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Popup -->
+    <div class="booking-popup" id="bookingPopup">
+        <div class="booking-popup-content">
+            <div class="booking-popup-header">
+                <h2 class="booking-popup-title">Book Now: Upcoming Games</h2>
+                <span class="close-booking-popup">&times;</span>
+            </div>
+            <div class="booking-popup-body">
+                <p>Be the first to play these highly anticipated games! Pre-order now and get exclusive bonuses.</p>
+                
+                <div class="booking-games">
+                    <div class="booking-game" data-game="gta6">
+                        <img src="https://images.ladbible.com/resize?type=webp&quality=70&width=3840&fit=contain&gravity=auto&url=https://images.ladbiblegroup.com/v3/assets/bltb5d92757ac1ee045/blt349441f9dbf32f5a/679cf9d1fbdd01aade09b78c/gta-6-issue-upcoming.png%3Fcrop%3D675%2C675%2Cx256%2Cy0" alt="GTA 6">
+                        <h4>Grand Theft Auto VI</h4>
+                        <p>Expected Release: 2025</p>
+                    </div>
+                    <div class="booking-game" data-game="forza6">
+                        <img src="https://i0.wp.com/wolfsgamingblog.com/wp-content/uploads/2025/08/forza-horizon-6-mockup-kei.png?fit=800%2C1200&ssl=1" alt="Forza 6">
+                        <h4>Forza Horizon 6</h4>
+                        <p>Expected Release: 2024</p>
+                    </div>
+                </div>
+                
+                <form class="booking-form" id="bookingForm">
+                    <div class="form-group">
+                        <label for="bookingName">Full Name</label>
+                        <input type="text" id="bookingName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingEmail">Email Address</label>
+                        <input type="email" id="bookingEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingPhone">Phone Number</label>
+                        <input type="tel" id="bookingPhone" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingGame">Select Game</label>
+                        <select id="bookingGame" required>
+                            <option value="">Choose a game</option>
+                            <option value="gta6">Grand Theft Auto VI</option>
+                            <option value="forza6">Forza Horizon 6</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingPlatform">Preferred Platform</label>
+                        <select id="bookingPlatform" required>
+                            <option value="">Choose platform</option>
+                            <option value="ps5">PlayStation 5</option>
+                            <option value="xbox">Xbox Series X/S</option>
+                            <option value="pc">PC</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="bookingNotify" checked>
+                            Notify me about new game releases
+                        </label>
+                    </div>
+                    <button type="submit">Book Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add to Cart Notification -->
+    <div class="cart-notification" id="cartNotification">
+        <i class="fas fa-check-circle"></i>
+        <div class="cart-notification-content">
+            <h4>Added to Cart!</h4>
+            <p id="notificationMessage">Product has been added to your cart.</p>
+        </div>
+        <button class="cart-notification-close" id="closeNotification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Download Notification -->
+    <div class="download-notification" id="downloadNotification">
+        <i class="fas fa-check-circle"></i>
+        <div class="cart-notification-content">
+            <h4>Download Complete!</h4>
+            <p id="downloadMessage">Product information has been downloaded.</p>
+        </div>
+        <button class="cart-notification-close" id="closeDownloadNotification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Feedback Notification -->
+    <div class="feedback-notification" id="feedbackNotification">
+        <i class="fas fa-check-circle"></i>
+        <div class="cart-notification-content">
+            <h4>Feedback Submitted!</h4>
+            <p id="feedbackMessage">Thank you for your feedback.</p>
+        </div>
+        <button class="cart-notification-close" id="closeFeedbackNotification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Booking Notification -->
+    <div class="booking-notification" id="bookingNotification">
+        <i class="fas fa-check-circle"></i>
+        <div class="cart-notification-content">
+            <h4>Booking Confirmed!</h4>
+            <p id="bookingMessage">Your game booking has been confirmed.</p>
+        </div>
+        <button class="cart-notification-close" id="closeBookingNotification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GameHub</h3>
+                    <p>Your ultimate destination for gaming consoles and video games. We offer the latest products from top brands with expert support.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/YourPageName" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/YourUsername" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/YourUsername" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@YourChannelName" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@YourUsername" target="_blank">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                       <li><a href="index.html">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="compair.html">Compare</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="refund.html">Refund Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Store Information</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Gaming Street, Tech City, TC 12345</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@gamehub.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 6PM</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest product updates and exclusive offers.</p>
+                    <form class="footer-newsletter">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 GameHub. All rights reserved.</p>
+                <div class="footer-payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Container -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbotButton">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>GameHub Assistant</h3>
+                <button class="chatbot-close" id="chatbotClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    Hi there! 👋 I'm GameHub Assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message here...">
+                <button id="chatbotSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product details data with videos
+        const productDetails = {
+            1: {
+                title: "PlayStation 5 Console",
+                price: "$499.99",
+                image: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1352&q=80",
+                video: "https://www.youtube.com/embed/1BU4VXofbQk?si=55KKaRrTJP2cHgtW",
+                description: "Experience lightning-fast loading with an ultra-high speed SSD, deeper immersion with support for haptic feedback, adaptive triggers and 3D Audio, and an all-new generation of incredible PlayStation games.",
+                brand: "Sony PlayStation",
+                category: "Gaming Console",
+                release: "November 12, 2020",
+                storage: "825GB SSD",
+                graphics: "AMD Radeon RDNA 2, 10.3 TFLOPS",
+                fps: "Up to 120fps at 4K",
+                connectivity: "Wi-Fi 6, Bluetooth 5.1, USB Type-C, HDMI 2.1",
+                features: [
+                    "Ultra-high speed SSD",
+                    "Integrated I/O",
+                    "Ray tracing",
+                    "4K/120fps support",
+                    "Haptic feedback",
+                    "Adaptive triggers",
+                    "3D Audio support"
+                ]
+            },
+            2: {
+                title: "Xbox Series X",
+                price: "$499.99",
+                image: "https://assets.xboxservices.com/assets/04/72/04727f03-635d-46ca-ae42-4c184c3dd40b.jpg?n=358800_Page-Hero-1084_1920x777.jpg",
+                video: "https://www.youtube.com/embed/0tUqIHwHDEc?si=oH26RgfbK6Ah8Tgp",
+                description: "Xbox Series X is the fastest, most powerful Xbox ever. Explore rich new worlds with 12 teraflops of raw graphic processing power, directX ray tracing, a custom SSD, and 4K gaming.",
+                brand: "Microsoft Xbox",
+                category: "Gaming Console",
+                release: "November 10, 2020",
+                storage: "1TB Custom NVME SSD",
+                graphics: "AMD RDNA 2, 12 TFLOPS",
+                fps: "Up to 120fps at 4K",
+                connectivity: "Wi-Fi 5, Bluetooth 5.0, USB 3.2, HDMI 2.1",
+                features: [
+                    "12 Teraflops Processing Power",
+                    "1TB Custom SSD",
+                    "4K Gaming at 60fps",
+                    "Backward Compatibility",
+                    "Quick Resume feature",
+                    "DirectX Raytracing",
+                    "Smart Delivery"
+                ]
+            },
+            3: {
+                title: "Nintendo Switch OLED",
+                price: "$349.99",
+                image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1355&q=80",
+                video: "",
+                description: "The new system features a vibrant 7-inch OLED screen, a wide adjustable stand, a dock with a wired LAN port, 64 GB of internal storage, and enhanced audio.",
+                brand: "Nintendo",
+                category: "Hybrid Gaming Console",
+                release: "October 8, 2021",
+                storage: "64GB Internal",
+                graphics: "NVIDIA Custom Tegra processor",
+                fps: "Up to 60fps at 1080p (docked)",
+                connectivity: "Wi-Fi, Bluetooth 4.1, USB Type-C, HDMI",
+                features: [
+                    "7-inch OLED screen",
+                    "64 GB internal storage",
+                    "Enhanced audio",
+                    "Wired LAN port",
+                    "Wide adjustable stand",
+                    "Handheld, tabletop, or TV mode",
+                    "Local and online multiplayer"
+                ]
+            },
+
+            // Add details for other products...
+            4: {
+                title: "Spider-Man: Miles Morales",
+                price: "$69.99",
+                image: "https://gameroom.lv/101712/marvels-spider-man-miles-morales.jpg",
+                video: "https://www.youtube.com/embed/U-1cn1yOKYc",
+                description: "Experience the rise of Miles Morales as the new Spider-Man, mastering new powers and facing new threats.",
+                brand: "PlayStation",
+                category: "Video Game",
+                release: "November 12, 2020",
+                storage: "50GB",
+                graphics: "Ray tracing support",
+                fps: "Up to 60fps",
+                connectivity: "Online multiplayer",
+                features: [
+                    "PS5 Exclusive",
+                    "Expanded Marvel's Spider-Man universe",
+                    "Stunning visuals",
+                    "Expanded gameplay"
+                ]
+            },
+            5: {
+                title: "Halo Infinite",
+                price: "$59.99",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0krnHsncT4smOjDx7Gp0gsmcy5pq_UIfh-w&s",
+                video: "https://www.youtube.com/embed/PyMlV5_HRWk",
+                description: "Master Chief returns in Halo Infinite, featuring both a story campaign and free-to-play multiplayer.",
+                brand: "Xbox",
+                category: "Video Game",
+                release: "December 8, 2021",
+                storage: "70GB",
+                graphics: "Dynamic 4K",
+                fps: "Up to 120fps",
+                connectivity: "Online multiplayer",
+                features: [
+                    "Xbox Exclusive",
+                    "Master Chief's next adventure",
+                    "Multiplayer mode",
+                    "Open world gameplay"
+                ]
+            },
+        
+  6: {
+    title: "The Legend of Zelda: Tears of the Kingdom",
+    price: "$59.99",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7asHtFh-SqYNvM8FA97clQE4j5Xb2PIUatQ&s",
+    video: "https://www.youtube.com/watch?v=ds4tG6UdbJI",  // Trailer (مثال)  
+    description: "Sequel to Breath of the Wild — explore floating islands, new mechanics, and master the land above and below.",
+    brand: "Nintendo",
+    category: "Video Game",
+    release: "May 12, 2023",
+    genre: "Action-Adventure / Open World",
+    platform: "Nintendo Switch",
+    features: [
+      "Expanded open world with sky islands",
+      "New abilities and puzzles",
+      "Rich lore and exploration",
+      "Seamless transitions between layers"
+    ]
+  },
+
+  7: {
+    title: "Alienware Gaming PC",
+    price: "$1499.99",
+    image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    video: "https://www.youtube.com/watch?v=HhQCT2IBRJU",  // Demo / review video (مثال)
+    description: "High performance desktop gaming PC built for serious gamers and creators.",
+    brand: "Alienware",
+    category: "PC",
+    release: "2024 (model year)",
+    specs: {
+      cpu: "Intel Core i9 (13th Gen)",
+      gpu: "NVIDIA RTX 4080",
+      ram: "32GB DDR5",
+      storage: "2TB NVMe SSD",
+      cooling: "Liquid + Air hybrid cooling",
+      ports: "USB 3.2, Thunderbolt 4, HDMI, DisplayPort"
+    },
+    features: [
+      "High-end thermal design",
+      "Upgradeable chassis",
+      "RGB lighting control",
+      "Optimized for 4K/144Hz gaming"
+    ]
+  },
+
+  8: {
+    title: "Gaming Keyboard (Mechanical)",
+    price: "$129.99",
+    image: "https://powergpu.com/wp-content/uploads/2024/05/AMD-Elite-10-scaled.jpg",
+    video: "https://www.youtube.com/watch?v=Jw6wEa2M3c4",  // Review video example
+    description: "A mechanical gaming keyboard with RGB lighting, Cherry MX switches, and programmable keys.",
+    brand: "Generic / RGB Brand",
+    category: "Accessory",
+    release: "2023 (model)",
+    specs: {
+      switchType: "Cherry MX Red / Blue",
+      keyRollover: "NKRO",
+      connection: "USB Type-C wired",
+      layers: 3,
+      material: "Aluminum top plate",
+      backlight: "RGB per key"
+    },
+    features: [
+      "RGB Backlighting with profiles",
+      "Anti-ghosting",
+      "Programmable macros",
+      "Detachable wrist rest"
+    ]
+  },
+
+  9: {
+    title: "Gaming Laptop",
+    price: "$1299.99",
+    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80",
+    video: "https://www.youtube.com/watch?v=VZl9dl83xzE",  // hands-on / review video
+    description: "Portable gaming laptop with modern hardware for high performance on the go.",
+    brand: "Generic Gaming Brand",
+    category: "Laptop",
+    release: "2024 (model)",
+    specs: {
+      display: "15.6\" 144Hz FHD",
+      cpu: "Intel Core i7",
+      gpu: "NVIDIA RTX 4060",
+      ram: "16GB DDR5",
+      storage: "1TB NVMe SSD",
+      ports: "HDMI, USB-C, USB-A, audio jack"
+    },
+    features: [
+      "High refresh rate display",
+      "Dual-fan cooling",
+      "RGB keyboard",
+      "Upgrade friendly"
+    ]
+  },
+
+  10: {
+    title: "God of War Ragnarok",
+    price: "$69.99",
+    image: "https://image.api.playstation.com/vulcan/ap/rnd/202207/1210/4xJ8XB3bi888QTLZYdl7Oi0s.png",
+    video: "https://www.youtube.com/watch?v=rrwC7x4lBfQ",  // Official trailer example
+    description: "Epic Norse mythology adventure continues — Kratos and Atreus face new foes and gods.",
+    brand: "PlayStation",
+    category: "Video Game",
+    release: "November 9, 2022",
+    genre: "Action / Adventure",
+    platform: "PS5, PS4",
+    features: [
+      "Stunning graphics and animation",
+      "Expanded combat system",
+      "Deep story and character arcs",
+      "Multiple difficulty modes"
+    ]
+  },
+
+  11: {
+    title: "Forza Horizon 5",
+    price: "$59.99",
+    image: "https://cdn.forza.net/strapi-uploads/assets/FH_5_Series20_group_01_16x9_WM_415e9e63e2.jpg",
+    video: "https://www.youtube.com/watch?v=hlfKjqeQYRk",  // Trailer link example
+    description: "Open-world racing set in vibrant Mexico with 500+ cars and dynamic seasons.",
+    brand: "Xbox",
+    category: "Video Game",
+    release: "November 9, 2021",
+    genre: "Racing / Open World",
+    platform: "Xbox Series X|S, Xbox One, PC",
+    features: [
+      "Seamless open world",
+      "Dynamic seasons",
+      "Hundreds of cars",
+      "4K / 60fps on Series X"
+    ]
+  },
+
+  12: {
+    title: "Mario Kart 8 Deluxe",
+    price: "$59.99",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSukQSRGkrff0ZiRjcyuoK0ApxgpuzFqtBsDw&s",
+    video: "https://www.youtube.com/watch?v=NTa6Xbzfq1U",  // Gameplay / trailer
+    description: "Mario Kart favorite returns with 48 tracks, 42 characters, and expanded battle modes.",
+    brand: "Nintendo",
+    category: "Video Game",
+    release: "April 28, 2017 (Deluxe 2018)",
+    genre: "Racing / Party",
+    platform: "Nintendo Switch",
+    features: [
+      "Local and online multiplayer",
+      "Battle mode included",
+      "DLC tracks and characters",
+      "Motion controls support"
+    ]
+  },
+
+  13: {
+    title: "Cyberpunk 2077",
+    price: "$49.99",
+    image: "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/1000002644.jpg",
+    video: "https://www.youtube.com/watch?v=8X2kIfS6fb8",  // Official trailer
+    description: "Open-world RPG set in Night City, where you customize your character and choices matter.",
+    brand: "CD Projekt",
+    category: "Video Game",
+    release: "December 10, 2020",
+    genre: "RPG / Action",
+    platform: "PC, PS5, PS4, Xbox Series X|S, Xbox One",
+    features: [
+      "Deep customization",
+      "Branching storylines and multiple endings",
+      "Ray tracing support",
+      "Massive open world environment"
+    ]
+  },
+
+  14: {
+    title: "Logitech G923 Racing Wheel",
+    price: "$349.99",
+    image: "https://www.ifixmobiles.ae/image/cache/catalog/logitech%20g923%20xbox.%20wind-1500x1500.JPG",
+    video: "https://www.youtube.com/watch?v=R4cIpNRifgo",  // Full review video :contentReference[oaicite:1]{index=1}
+    description: "A racing wheel with TRUEFORCE feedback, compatible with Xbox & PC, designed for immersive sim racing.",
+    brand: "Logitech",
+    category: "Accessory",
+    release: "2021 (or model year)", 
+    specs: {
+      rotation: "900° lock-to-lock",
+      forceFeedback: "Dual-motor TRUEFORCE",  // High-definition feedback :contentReference[oaicite:2]{index=2}
+      wheelDiameter: "280 mm",
+      pedals: "Brake, throttle, clutch (progressive brake)",
+      material: "Hand-stitched leather, metal paddles",
+      compatibility: "Xbox Series X|S, Xbox One, PC"  // :contentReference[oaicite:3]{index=3}
+    },
+    features: [
+      "TRUEFORCE for high-definition feedback",
+      "Programmable dual clutch",
+      "LED rev indicator",
+      "Adjustable pedal experience"
+    ]
+  },
+
+  15: {
+    title: "Logitech G29 Racing Wheel",
+    price: "$299.99",
+    image: "https://www.skygames.com.pk/wp-content/uploads/2022/09/logitech-g29-racing-wheel-ps5-ps4-pc.png",
+    video: "https://www.youtube.com/watch?v=H2j50CHpp3k",  // Review / demo video example
+    description: "Classic sim racing wheel for PS5, PS4 and PC, dual-motor force feedback, paddle shifters and pedals.",
+    brand: "Logitech",
+    category: "Accessory",
+    release: "2015 (model updated later)",
+    specs: {
+      rotation: "900°",
+      forceFeedback: "Dual-motor",
+      material: "Leather wrapped wheel",
+      pedals: "Three pedal set (clutch, throttle, brake)",
+      compatibility: "PS5, PS4, PC"
+    },
+    features: [
+      "Stainless steel paddle shifters",
+      "Responsive pedal unit",
+      "Adjustable force feedback levels",
+      "Integrated console controls"
+    ]
+  },
+
+  16: {
+    title: "Thrustmaster T300 RS GT",
+    price: "$399.99",
+    image: "https://i5.walmartimages.com/asr/dc591f9f-a2d4-43f2-bef3-abe311ddba5d.69e1799e0257a71f17e929133a03f607.jpeg",
+    video: "https://www.youtube.com/watch?v=vn_ZRfJYu1E",  // Review video example
+    description: "High-end racing wheel for PC and PlayStation, with brushless motor and 1080° rotation.",
+    brand: "Thrustmaster",
+    category: "Accessory",
+    release: "2020 (model year)",
+    specs: {
+      rotation: "1080°",
+      forceFeedback: "Brushless servo motor",
+      pedals: "GT-style pedal set",
+      compatibility: "PC, PS5, PS4"
+    },
+    features: [
+      "Smooth and quiet operation",
+      "High rotation range",
+      "Modular upgrade options (load cell, shifter)",
+      "Responsive pedal set"
+    ]
+  },
+
+  17: {
+    title: "Xbox Headset",
+    price: "$99.99",
+    image: "https://www.yowd.io/cdn/shop/files/XboxStereoSeries4.png?v=1700145483",
+    video: "https://www.youtube.com/watch?v=BxvhzRMyHYQ",  // Review video example
+    description: "Wireless headset designed for Xbox Series X|S with spatial sound support.",
+    brand: "Xbox / Microsoft",
+    category: "Accessory",
+    release: "2022 (model)",
+    specs: {
+      connection: "Wireless (Xbox Wireless + Bluetooth)",
+      batteryLife: "15 hours",
+      features: "Spatial sound support, auto game/chat balance",
+      compatibility: "Xbox Series X|S, PC"
+    },
+    features: [
+      "Low-latency wireless",
+      "Comfortable ear cushions",
+      "Game/chat mix",
+      "Easy pairing"
+    ]
+  },
+
+  18: {
+    title: "Pulse Explore Wireless Earbuds",
+    price: "$199.99",
+    image: "https://i.ebayimg.com/images/g/nPgAAOSwLCNlhK~V/s-l1200.png",
+    video: "https://www.youtube.com/watch?v=K3kz9s7nqZc",  // Review / teaser
+    description: "Wireless earbuds made for PS5, with planar drivers and AI-enhanced noise rejection.",
+    brand: "PlayStation",
+    category: "Accessory",
+    release: "2023 (model)",
+    specs: {
+      drivers: "Planar magnetic",
+      battery: "Up to 10 hours (plus case)",
+      connectivity: "BT + USB-C",
+      features: "Dual connectivity, low latency"
+    },
+    features: [
+      "AI-enhanced noise rejection",
+      "Dual connectivity (PS5 + mobile)",
+      "Lightweight and compact",
+      "Rich audio fidelity"
+    ]
+  },
+
+  19: {
+    title: "Logitech G Pro X Headset",
+    price: "$129.99",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScY1bu0wj_7rQQpor8M3Olc-1ZbefHd6Zp9g&s",
+    video: "https://www.youtube.com/watch?v=8zFUyjvB9Xo",  // Review example  
+    description: "Pro-level gaming headset for PC with 7.1 surround sound and Blue VO!CE mic technology.",
+    brand: "Logitech",
+    category: "Accessory",
+    release: "2019 (model)",
+    specs: {
+      driverSize: "50 mm",
+      surround: "DTS Headphone:X 2.0",
+      mic: "Blue VO!CE",
+      connectivity: "USB / 3.5 mm",
+      compatibility: "PC, PS, Xbox (via adapters)"
+    },
+    features: [
+      "7.1 surround sound",
+      "Blue VO!CE mic tech",
+      "Detachable mic",
+      "Memory foam ear pads"
+    ]
+  },
+
+  20: {
+    title: "Nintendo Switch Gaming Headset",
+    price: "$59.99",
+    image: "https://images.mobilefun.co.uk/graphics/productgalleries/84767/k.jpg",
+    video: "https://www.youtube.com/watch?v=UfdgC-8MWF4",  // Review / demo video
+    description: "Comfortable wired headset for Nintendo Switch with noise-canceling microphone.",
+    brand: "Nintendo / Third-Party",
+    category: "Accessory",
+    release: "2021 (model)",
+    specs: {
+      connection: "Wired 3.5mm",
+      mic: "Noise-canceling mic",
+      cableLength: "2 m",
+      compatibility: "Nintendo Switch, PC, mobile"
+    },
+    features: [
+      "Lightweight and comfortable",
+      "Clear voice chat",
+      "In-line volume control",
+      "Compact for portability"
+    ]
+  }
+            };
+
+        
+
+
+
+        // Chatbot functionality
+        const chatbotButton = document.getElementById('chatbotButton');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+
+        // Chatbot responses
+        const chatbotResponses = {
+            greeting: ["Hello! How can I help you with your gaming needs today?", "Hi there! What can I assist you with?", "Hey! Looking for gaming gear or advice?"],
+            help: ["I can help you find products, compare features, or answer questions about gaming consoles and accessories.", "I'm here to help you with product information, recommendations, and any questions about our store."],
+            products: ["We have a wide range of gaming consoles, video games, and accessories from top brands like PlayStation, Xbox, Nintendo, and PC gaming equipment.", "Our products include the latest consoles like PS5, Xbox Series X, Nintendo Switch, as well as games and accessories."],
+            price: ["Prices vary by product. Check our product pages for current pricing and any available discounts or bundles.", "You can find pricing information on each product page. We often have special offers on consoles and games."],
+            support: ["For technical support, please contact our support team at support@gamehub.com or call (123) 555-7890.", "Our support team is available Monday-Friday 9AM-6PM to help with any technical issues."],
+            default: ["I'm not sure I understand. Could you try asking in a different way?", "I don't have an answer for that yet. Try asking about our products, prices, or support."]
+        };
+
+        // Toggle chatbot window
+        chatbotButton.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotWindow.classList.remove('active');
+        });
+
+        // Send message function
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                // Add user message
+                addMessage(message, 'user');
+                chatbotInput.value = '';
+                
+                // Bot response (after a short delay)
+                setTimeout(() => {
+                    generateBotResponse(message);
+                }, 500);
+            }
+        }
+
+        // Add message to chat
+        function addMessage(text, type) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message');
+            messageElement.classList.add(type === 'user' ? 'user-message' : 'bot-message');
+            messageElement.textContent = text;
+            chatbotMessages.appendChild(messageElement);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        // Generate bot response
+        function generateBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            let response;
+            
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                response = getRandomResponse(chatbotResponses.greeting);
+            } else if (lowerMessage.includes('help') || lowerMessage.includes('what can you do')) {
+                response = getRandomResponse(chatbotResponses.help);
+            } else if (lowerMessage.includes('product') || lowerMessage.includes('console') || lowerMessage.includes('game')) {
+                response = getRandomResponse(chatbotResponses.products);
+            } else if (lowerMessage.includes('price') || lowerMessage.includes('how much') || lowerMessage.includes('cost')) {
+                response = getRandomResponse(chatbotResponses.price);
+            } else if (lowerMessage.includes('support') || lowerMessage.includes('contact') || lowerMessage.includes('help')) {
+                response = getRandomResponse(chatbotResponses.support);
+            } else {
+                response = getRandomResponse(chatbotResponses.default);
+            }
+            
+            addMessage(response, 'bot');
+        }
+
+        // Get random response from array
+        function getRandomResponse(responses) {
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Event listeners for chatbot
+        chatbotSend.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Main functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show booking popup after page loads
+            setTimeout(() => {
+                document.getElementById('bookingPopup').style.display = 'block';
+            }, 2000);
+
+            // Close booking popup
+            document.querySelector('.close-booking-popup').addEventListener('click', function() {
+                document.getElementById('bookingPopup').style.display = 'none';
+            });
+
+            // Close booking popup if clicked outside
+            window.addEventListener('click', function(event) {
+                if (event.target === document.getElementById('bookingPopup')) {
+                    document.getElementById('bookingPopup').style.display = 'none';
+                }
+            });
+
+            // Game selection in booking popup
+            document.querySelectorAll('.booking-game').forEach(game => {
+                game.addEventListener('click', function() {
+                    document.querySelectorAll('.booking-game').forEach(g => g.classList.remove('selected'));
+                    this.classList.add('selected');
+                    document.getElementById('bookingGame').value = this.getAttribute('data-game');
+                });
+            });
+
+            // Booking form submission
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('bookingName').value;
+                const email = document.getElementById('bookingEmail').value;
+                const phone = document.getElementById('bookingPhone').value;
+                const game = document.getElementById('bookingGame').value;
+                const platform = document.getElementById('bookingPlatform').value;
+                const notify = document.getElementById('bookingNotify').checked;
+                
+                // In a real application, you would send this data to a server
+                console.log('Booking submitted:', {
+                    name,
+                    email,
+                    phone,
+                    game,
+                    platform,
+                    notify
+                });
+                
+                // Close the popup
+                document.getElementById('bookingPopup').style.display = 'none';
+                
+                // Show booking notification
+                document.getElementById('bookingMessage').textContent = `Thank you for booking ${game === 'gta6' ? 'GTA 6' : 'Forza 6'}! We'll notify you when it's available.`;
+                document.getElementById('bookingNotification').classList.add('show');
+                
+                // Reset the form
+                document.getElementById('bookingForm').reset();
+                document.querySelectorAll('.booking-game').forEach(g => g.classList.remove('selected'));
+                
+                // Auto hide after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('bookingNotification').classList.remove('show');
+                }, 3000);
+            });
+
+            // Close booking notification
+            document.getElementById('closeBookingNotification').addEventListener('click', function() {
+                document.getElementById('bookingNotification').classList.remove('show');
+            });
+
+            // Hero slider functionality
+            const slider = document.getElementById('heroSlider');
+            const slides = document.querySelectorAll('.hero-slide');
+            const prevBtn = document.getElementById('sliderPrev');
+            const nextBtn = document.getElementById('sliderNext');
+            const dotsContainer = document.getElementById('sliderDots');
+
+            let currentSlide = 0;
+            let slideInterval;
+            const slideCount = slides.length;
+
+            // Create dots
+            for (let i = 0; i < slideCount; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('slider-dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+
+            const dots = document.querySelectorAll('.slider-dot');
+
+            function goToSlide(n) {
+                currentSlide = (n + slideCount) % slideCount;
+                updateSlider();
+            }
+
+            function nextSlide() {
+                goToSlide(currentSlide + 1);
+            }
+
+            function prevSlide() {
+                goToSlide(currentSlide - 1);
+            }
+
+            function updateSlider() {
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+
+            function startSlider() {
+                slideInterval = setInterval(nextSlide, 4000); // Loop every 4 sec
+            }
+
+            function stopSlider() {
+                clearInterval(slideInterval);
+            }
+
+            nextBtn.addEventListener('click', () => {
+                stopSlider();
+                nextSlide();
+                startSlider();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                stopSlider();
+                prevSlide();
+                startSlider();
+            });
+
+            slider.addEventListener('mouseenter', stopSlider);
+            slider.addEventListener('mouseleave', startSlider);
+
+            updateSlider();
+            startSlider();
+
+            // Product filtering and modal functionality
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const brandButtons = document.querySelectorAll('.brand');
+            const products = document.querySelectorAll('.product');
+            const modal = document.getElementById('productModal');
+            const closeModal = document.querySelector('.close-modal');
+            const viewDetailsButtons = document.querySelectorAll('.view-details');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const cartNotification = document.getElementById('cartNotification');
+            const notificationMessage = document.getElementById('notificationMessage');
+            const closeNotification = document.getElementById('closeNotification');
+            const downloadNotification = document.getElementById('downloadNotification');
+            const downloadMessage = document.getElementById('downloadMessage');
+            const closeDownloadNotification = document.getElementById('closeDownloadNotification');
+            const feedbackNotification = document.getElementById('feedbackNotification');
+            const feedbackMessage = document.getElementById('feedbackMessage');
+            const closeFeedbackNotification = document.getElementById('closeFeedbackNotification');
+            const cartCount = document.querySelector('.cart-count');
+            const modalAddToCart = document.getElementById('modalAddToCart');
+            const modalDownload = document.getElementById('modalDownload');
+            const modalFeedback = document.getElementById('modalFeedback');
+            
+            // Feedback modal elements
+            const feedbackModal = document.getElementById('feedbackModal');
+            const closeFeedbackModal = document.querySelector('.close-feedback-modal');
+            const feedbackForm = document.getElementById('feedbackForm');
+            
+            // Search elements
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            const searchSuggestions = document.getElementById('searchSuggestions');
+            const searchResultsInfo = document.getElementById('searchResultsInfo');
+            const noResultsElement = document.getElementById('noResults');
+            
+            let activeCategory = 'all';
+            let activeBrand = 'all';
+            let currentProductId = null;
+            let cartItems = [];
+            let isSearchActive = false;
+            let currentSearchQuery = '';
+            
+            // Load cart from localStorage if available
+            if (localStorage.getItem('cartItems')) {
+                cartItems = JSON.parse(localStorage.getItem('cartItems'));
+                updateCartCount();
+            }
+
+            // Category button click event
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    isSearchActive = false;
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    activeCategory = this.getAttribute('data-category');
+                    filterProducts();
+                });
+            });
+            
+            // Brand selection event
+            brandButtons.forEach(brand => {
+                brand.addEventListener('click', function() {
+                    isSearchActive = false;
+                    brandButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    activeBrand = this.getAttribute('data-brand');
+                    filterProducts();
+                });
+            });
+            
+            // Filter products based on category and brand
+            function filterProducts() {
+                // Hide search results info
+                searchResultsInfo.style.display = 'none';
+                noResultsElement.style.display = 'none';
+                
+                products.forEach(product => {
+                    const productCategory = product.getAttribute('data-category');
+                    const productBrand = product.getAttribute('data-brand');
+                    
+                    const categoryMatch = activeCategory === 'all' || productCategory === activeCategory;
+                    const brandMatch = activeBrand === 'all' || productBrand === activeBrand;
+                    
+                    if (categoryMatch && brandMatch) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Search functionality
+            searchInput.addEventListener('focus', function() {
+                searchSuggestions.classList.add('visible');
+            });
+            
+            searchInput.addEventListener('blur', function() {
+                // Hide suggestions after a small delay to allow clicks
+                setTimeout(() => {
+                    searchSuggestions.classList.remove('visible');
+                }, 200);
+            });
+            
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase().trim();
+                if (query) {
+                    filterProductsBySearch(query);
+                } else {
+                    // If search is empty, revert to category/brand filters
+                    isSearchActive = false;
+                    searchResultsInfo.style.display = 'none';
+                    filterProducts();
+                }
+            });
+            
+            searchButton.addEventListener('click', function() {
+                const query = searchInput.value.toLowerCase().trim();
+                if (query) {
+                    filterProductsBySearch(query);
+                }
+                searchSuggestions.classList.remove('visible');
+            });
+            
+            // Add click event to search suggestions
+            const suggestionItems = document.querySelectorAll('.search-suggestion');
+            suggestionItems.forEach(item => {
+                item.addEventListener('mousedown', function(e) {
+                    e.preventDefault(); // Prevent input blur before setting value
+                    const searchTerm = this.getAttribute('data-search');
+                    searchInput.value = this.textContent;
+                    filterProductsBySearch(searchTerm);
+                    searchSuggestions.classList.remove('visible');
+                });
+            });
+            
+            // Search functionality
+            function filterProductsBySearch(query) {
+                isSearchActive = true;
+                currentSearchQuery = query;
+                
+                // Show all products first
+                products.forEach(product => {
+                    product.style.display = 'block';
+                });
+                
+                // Now filter by search query
+                let foundResults = false;
+                
+                products.forEach(product => {
+                    const title = product.querySelector('.product-title').textContent.toLowerCase();
+                    const category = product.getAttribute('data-category');
+                    const brand = product.getAttribute('data-brand');
+                    
+                    // Check if product matches search query
+                    const matchesSearch = 
+                        title.includes(query) || 
+                        category.includes(query) || 
+                        brand.includes(query) ||
+                        (query === 'ps' && brand === 'playstation') ||
+                        (query === 'videogame' && category === 'videogame') ||
+                        (query === 'console' && category === 'console') ||
+                        (query === 'accessory' && category === 'accessory') ||
+                        (query === 'god of war' && title.includes('god of war')) ||
+                        (query === 'forza' && title.includes('forza')) ||
+                        (query === 'mario' && title.includes('mario')) ||
+                        (query === 'cyberpunk' && title.includes('cyberpunk')) ||
+                        (query === 'steering wheel' && title.includes('racing')) ||
+                        (query === 'headset' && (title.includes('headset') || title.includes('earbuds')));
+                    
+                    if (matchesSearch) {
+                        product.style.display = 'block';
+                        foundResults = true;
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+                
+                // Show search results info
+                searchResultsInfo.textContent = `Search results for "${query}"`;
+                searchResultsInfo.style.display = 'block';
+                
+                // Show no results message if needed
+                if (!foundResults) {
+                    noResultsElement.style.display = 'block';
+                } else {
+                    noResultsElement.style.display = 'none';
+                }
+            }
+            
+            // View details button event
+            viewDetailsButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productElement = this.closest('.product');
+                    const productId = productElement.getAttribute('data-id');
+                    currentProductId = productId;
+                    showProductDetails(productId);
+                });
+            });
+            
+            // Show product details in modal
+            function showProductDetails(productId) {
+                const product = productDetails[productId];
+                if (!product) return;
+                
+                // Populate modal with product data
+                document.getElementById('modalProductTitle').textContent = product.title;
+                document.getElementById('modalProductPrice').textContent = product.price;
+                document.getElementById('modalProductImage').src = product.image;
+                document.getElementById('modalProductDescription').textContent = product.description;
+                document.getElementById('modalProductBrand').textContent = product.brand;
+                document.getElementById('modalProductCategory').textContent = product.category;
+                document.getElementById('modalProductRelease').textContent = product.release;
+                document.getElementById('modalProductStorage').textContent = product.storage;
+                document.getElementById('modalProductGraphics').textContent = product.graphics;
+                document.getElementById('modalProductFPS').textContent = product.fps;
+                document.getElementById('modalProductConnectivity').textContent = product.connectivity;
+                
+                // Populate features list
+                const featuresList = document.getElementById('modalProductFeatures');
+                featuresList.innerHTML = '';
+                product.features.forEach(feature => {
+                    const li = document.createElement('li');
+                    li.textContent = feature;
+                    featuresList.appendChild(li);
+                });
+                
+                // Add video if available
+                const videoContainer = document.getElementById('modalProductVideo');
+                videoContainer.innerHTML = '';
+                
+                if (product.video) {
+                    const videoElement = document.createElement('iframe');
+                    videoElement.src = product.video;
+                    videoElement.width = '100%';
+                    videoElement.height = '240';
+                    videoElement.frameBorder = '0';
+                    videoElement.allow = 'autoplay; fullscreen; picture-in-picture';
+                    videoElement.allowFullscreen = true;
+                    videoContainer.appendChild(videoElement);
+                }
+                
+                // Show the modal
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+            
+            // Close modal
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+            });
+            
+            // Close modal if clicked outside
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Add to cart from modal
+            modalAddToCart.addEventListener('click', function() {
+                if (currentProductId) {
+                    addToCart(currentProductId);
+                }
+            });
+            
+            // Download product info
+            modalDownload.addEventListener('click', function() {
+                if (currentProductId) {
+                    downloadProductInfo(currentProductId);
+                }
+            });
+            
+            // Feedback button
+            modalFeedback.addEventListener('click', function() {
+                if (currentProductId) {
+                    feedbackModal.style.display = 'block';
+                }
+            });
+            
+            // Close feedback modal
+            closeFeedbackModal.addEventListener('click', function() {
+                feedbackModal.style.display = 'none';
+            });
+            
+            // Close feedback modal if clicked outside
+            window.addEventListener('click', function(event) {
+                if (event.target === feedbackModal) {
+                    feedbackModal.style.display = 'none';
+                }
+            });
+            
+            // Feedback form submission
+            feedbackForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const feedbackName = document.getElementById('feedbackName').value;
+                const feedbackEmail = document.getElementById('feedbackEmail').value;
+                const rating = document.querySelector('input[name="rating"]:checked');
+                const feedbackMessage = document.getElementById('feedbackMessage').value;
+                
+                if (!rating) {
+                    alert('Please select a rating');
+                    return;
+                }
+                
+                if (currentProductId) {
+                    submitFeedback(currentProductId, feedbackName, feedbackEmail, rating.value, feedbackMessage);
+                }
+            });
+            
+            // Add to cart button event
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productElement = this.closest('.product');
+                    const productId = productElement.getAttribute('data-id');
+                    addToCart(productId);
+                });
+            });
+            
+            // Add to cart function
+            function addToCart(productId) {
+                const product = productDetails[productId];
+                if (!product) return;
+                
+                // Check if product is already in cart
+                const existingItem = cartItems.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cartItems.push({
+                        id: productId,
+                        name: product.title,
+                        price: product.price,
+                        image: product.image,
+                        quantity: 1
+                    });
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                
+                // Update cart count
+                updateCartCount();
+                
+                // Show notification
+                notificationMessage.textContent = `${product.title} has been added to your cart.`;
+                cartNotification.classList.add('show');
+                
+                // Auto hide after 3 seconds
+                setTimeout(() => {
+                    cartNotification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Download product info function
+            function downloadProductInfo(productId) {
+                const product = productDetails[productId];
+                if (!product) return;
+                
+                // Create text content for download
+                let textContent = `GameHub Product Information\n`;
+                textContent += `============================\n\n`;
+                textContent += `Product: ${product.title}\n`;
+                textContent += `Price: ${product.price}\n`;
+                textContent += `Brand: ${product.brand}\n`;
+                textContent += `Category: ${product.category}\n`;
+                textContent += `Release Date: ${product.release}\n\n`;
+                textContent += `Description:\n${product.description}\n\n`;
+                textContent += `Specifications:\n`;
+                textContent += `- Storage: ${product.storage}\n`;
+                textContent += `- Graphics: ${product.graphics}\n`;
+                textContent += `- FPS: ${product.fps}\n`;
+                textContent += `- Connectivity: ${product.connectivity}\n\n`;
+                textContent += `Key Features:\n`;
+                product.features.forEach(feature => {
+                    textContent += `• ${feature}\n`;
+                });
+                textContent += `\nImage URL: ${product.image}\n`;
+                textContent += `\nThank you for your interest in GameHub products!\n`;
+                
+                // Create a Blob with the text content
+                const blob = new Blob([textContent], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                
+                // Create a download link and trigger the download
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${product.title.replace(/\s+/g, '_')}_Info.txt`;
+                document.body.appendChild(a);
+                a.click();
+                
+                // Clean up
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 100);
+                
+                // Show download notification
+                downloadMessage.textContent = `${product.title} information downloaded.`;
+                downloadNotification.classList.add('show');
+                
+                // Auto hide after 3 seconds
+                setTimeout(() => {
+                    downloadNotification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Submit feedback function
+            function submitFeedback(productId, name, email, rating, message) {
+                const product = productDetails[productId];
+                if (!product) return;
+                
+                // In a real application, you would send this data to a server
+                console.log('Feedback submitted:', {
+                    productId,
+                    productName: product.title,
+                    name,
+                    email,
+                    rating,
+                    message
+                });
+                
+                // Close the feedback modal
+                feedbackModal.style.display = 'none';
+                
+                // Reset the form
+                feedbackForm.reset();
+                
+                // Show feedback notification
+                feedbackMessage.textContent = `Thank you for your feedback on ${product.title}!`;
+                feedbackNotification.classList.add('show');
+                
+                // Auto hide after 3 seconds
+                setTimeout(() => {
+                    feedbackNotification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Close notification manually
+            closeNotification.addEventListener('click', function() {
+                cartNotification.classList.remove('show');
+            });
+            
+            closeDownloadNotification.addEventListener('click', function() {
+                downloadNotification.classList.remove('show');
+            });
+            
+            closeFeedbackNotification.addEventListener('click', function() {
+                feedbackNotification.classList.remove('show');
+            });
+            
+            // Update cart count
+            function updateCartCount() {
+                const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = totalItems;
+            }
+        });
+    </script>
+</body>
+</html>

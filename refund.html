@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund Policy - GameHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--dark));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .search-cart {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-box {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px 15px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            width: 150px;
+        }
+
+        .search-box button {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .cart-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        .cart-btn:hover {
+            background: #c0392b;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin: 40px 0;
+            color: var(--dark);
+        }
+
+        .page-title h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .breadcrumb li {
+            margin: 0 5px;
+        }
+
+        .breadcrumb a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Refund Policy Content */
+        .policy-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .policy-section {
+            margin-bottom: 30px;
+        }
+
+        .policy-section h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .policy-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .policy-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .policy-section li {
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid var(--accent);
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .info-table th, .info-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .info-table th {
+            background: var(--primary);
+            color: white;
+        }
+
+        .info-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .policy-content {
+                padding: 20px;
+            }
+            
+            .info-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .page-title h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-gamepad fa-2x" style="color: #e74c3c;"></i>
+                <div class="logo-text">Game<span>Hub</span></div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#products">Products</a></li>
+                    <li><a href="compare.html">Compare</a></li>
+                    <li><a href="contactus.html">Contact Us</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+            
+            <div class="search-cart">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <button class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="container">
+        <div class="page-title">
+            <h1>Refund Policy</h1>
+            <ul class="breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li>/</li>
+                <li>Refund Policy</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Refund Policy Content -->
+    <section class="container">
+        <div class="policy-content">
+            <div class="policy-section">
+                <h2>1. Overview</h2>
+                <p>At GameHub, we strive to ensure complete customer satisfaction with our products and services. This Refund Policy outlines the terms and conditions for returns, refunds, and exchanges of products purchased from our website.</p>
+                <p>Please read this policy carefully before making a purchase. By purchasing from GameHub, you agree to the terms outlined in this policy.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>2. Eligibility for Returns & Refunds</h2>
+                <p>To be eligible for a return and refund, your item must be:</p>
+                <ul>
+                    <li>Unopened and in its original packaging</li>
+                    <li>In the same condition that you received it</li>
+                    <li>Returned within 30 days of delivery</li>
+                    <li>Accompanied by the original receipt or proof of purchase</li>
+                </ul>
+                
+                <div class="highlight">
+                    <p><strong>Note:</strong> Certain types of items cannot be returned, such as opened software, digital downloads, and personalized products. Please see section 3 for details.</p>
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h2>3. Non-Returnable Items</h2>
+                <p>The following items cannot be returned or exchanged:</p>
+                <ul>
+                    <li>Opened software, games, or DVDs</li>
+                    <li>Digital downloads and subscription services</li>
+                    <li>Gift cards</li>
+                    <li>Personalized or custom-made products</li>
+                    <li>Products with broken seals or removed security tags</li>
+                    <li>Clearance items or products purchased during sales (unless defective)</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>4. Return Process</h2>
+                <p>To initiate a return, please follow these steps:</p>
+                <ol>
+                    <li>Contact our customer service team at returns@gamehub.com within 30 days of delivery to request a Return Merchandise Authorization (RMA) number.</li>
+                    <li>Package the item securely in its original packaging, including all accessories, manuals, and documentation.</li>
+                    <li>Include the original receipt or proof of purchase and the RMA number clearly visible on the outside of the package.</li>
+                    <li>Ship the package to the address provided by our customer service team.</li>
+                </ol>
+                
+                <p>We recommend using a trackable shipping service and purchasing shipping insurance. We cannot guarantee that we will receive your returned item.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>5. Refund Process</h2>
+                <p>Once we receive your return, we will inspect it and notify you of the status of your refund. If your return is approved, we will initiate a refund to your original method of payment.</p>
+                
+                <p>Please allow:</p>
+                <ul>
+                    <li>5-7 business days for us to process your return after we receive it</li>
+                    <li>5-10 business days for the refund to appear in your account, depending on your payment method and financial institution</li>
+                </ul>
+                
+                <p>You will receive an email confirmation once your refund has been processed.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>6. Exchanges</h2>
+                <p>We only replace items if they are defective or damaged upon receipt. If you need to exchange an item for the same product, please contact us at support@gamehub.com and send your item to the address provided by our customer service team.</p>
+                
+                <p>For items that are no longer available, we will issue a refund instead of an exchange.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>7. Shipping Costs for Returns</h2>
+                <p>Customers are responsible for return shipping costs unless the return is due to our error (e.g., you received the wrong item, or the item was defective upon arrival).</p>
+                
+                <p>If you are returning an item over $75, we recommend using a trackable shipping service and purchasing shipping insurance. We cannot guarantee that we will receive your returned item.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>8. Defective or Damaged Products</h2>
+                <p>If you receive a defective or damaged product, please contact us immediately at support@gamehub.com within 14 days of delivery. We will arrange for a replacement or refund and provide a prepaid shipping label for the return.</p>
+                
+                <p>Please include photos of the damaged item and packaging in your email to expedite the process.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>9. Late or Missing Refunds</h2>
+                <p>If you haven't received your refund within the expected timeframe, please:</p>
+                <ol>
+                    <li>Check your bank account again</li>
+                    <li>Contact your credit card company, as it may take some time before your refund is officially posted</li>
+                    <li>Contact your bank, as there is often some processing time before a refund is posted</li>
+                    <li>If you've done all of this and you still have not received your refund, please contact us at support@gamehub.com</li>
+                </ol>
+            </div>
+
+            <div class="policy-section">
+                <h2>10. Return Timeframes</h2>
+                <table class="info-table">
+                    <tr>
+                        <th>Product Type</th>
+                        <th>Return Period</th>
+                        <th>Condition</th>
+                    </tr>
+                    <tr>
+                        <td>Gaming Consoles</td>
+                        <td>30 days</td>
+                        <td>Unopened, original packaging</td>
+                    </tr>
+                    <tr>
+                        <td>Video Games (unopened)</td>
+                        <td>30 days</td>
+                        <td>Seal intact</td>
+                    </tr>
+                    <tr>
+                        <td>Video Games (opened)</td>
+                        <td>Not returnable</td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr>
+                        <td>Accessories</td>
+                        <td>30 days</td>
+                        <td>Unused, original packaging</td>
+                    </tr>
+                    <tr>
+                        <td>Digital Products</td>
+                        <td>Not returnable</td>
+                        <td>N/A</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="policy-section">
+                <h2>11. Contact Us</h2>
+                <p>If you have any questions about our Refund Policy, please contact us:</p>
+                <p>
+                    Email: returns@gamehub.com<br>
+                    Phone: (123) 456-7890 (Monday-Friday, 9AM-6PM EST)<br>
+                    Mail: GameHub Returns, 123 Gaming Street, Tech City, TC 12345
+                </p>
+            </div>
+
+            <div class="policy-section">
+                <p class="highlight"><strong>Policy Last Updated:</strong> January 1, 2025</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GameHub</h3>
+                    <p>Your ultimate destination for gaming consoles and video games. We offer the latest products from top brands with expert support.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#products">Products</a></li>
+                        <li><a href="compair.html">Compare</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="refund.html">Refund Policy</a></li>
+                         <li><a href="singup.html">Sing up</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Store Information</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Gaming Street, Tech City, TC 12345</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@gamehub.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 GameHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple cart count functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load cart from localStorage if available
+            let cartItems = [];
+            if (localStorage.getItem('cartItems')) {
+                cartItems = JSON.parse(localStorage.getItem('cartItems'));
+                updateCartCount();
+            }
+
+            // Update cart count
+            function updateCartCount() {
+                const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
+                document.querySelector('.cart-count').textContent = totalItems;
+            }
+        });
+    </script>
+</body>
+</html>
